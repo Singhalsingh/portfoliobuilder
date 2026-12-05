@@ -1,0 +1,368 @@
+/* ================================
+   AI JOB MATCHER
+================================ */
+
+.jm-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 65px 24px 50px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Page heading */
+
+.jm-header {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 36px;
+  text-align: left;
+}
+
+.jm-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  color: #22c7f5;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.jm-header h1 {
+  margin: 0 0 20px;
+
+  color: #e5e7eb;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.jm-header h1 span {
+  color: #22c7f5;
+}
+
+.jm-header > p {
+  margin: 0;
+
+  color: #a8b8cc;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+/* Form */
+
+.jm-form {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  padding: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  box-sizing: border-box;
+  background: #080b12;
+  border: 1px solid #334155;
+  border-radius: 18px;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.jm-form label {
+  margin-top: 8px;
+
+  color: #f1f5f9;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.jm-form textarea,
+.jm-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+
+  color: #f8fafc;
+  background: #020617;
+
+  border: 1px solid #334155;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 1rem;
+
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jm-form textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.jm-form textarea::placeholder {
+  color: #77849a;
+}
+
+.jm-form select {
+  min-height: 54px;
+  cursor: pointer;
+}
+
+.jm-form textarea:focus,
+.jm-form select:focus {
+  border-color: #22c7f5;
+  box-shadow: 0 0 0 3px rgba(34, 199, 245, 0.12);
+}
+
+/* Submit button */
+
+.jm-primary-btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 10px;
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #ffffff;
+  background: #0796d2;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.jm-primary-btn:hover {
+  background: #08afe9;
+  box-shadow: 0 0 22px rgba(34, 199, 245, 0.2);
+  transform: translateY(-2px);
+}
+
+.jm-primary-btn:focus-visible {
+  outline: 2px solid #22c7f5;
+  outline-offset: 4px;
+}
+
+/* Results section */
+
+.jm-results {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.jm-results > h2 {
+  margin: 0 0 22px;
+
+  color: #f1f5f9;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+/* Empty state */
+
+.jm-empty {
+  padding: 28px;
+
+  background: #080b12;
+  border: 1px solid #273548;
+  border-radius: 14px;
+
+  text-align: center;
+}
+
+.jm-empty h3 {
+  margin: 0 0 10px;
+  color: #e5e7eb;
+  font-size: 1.15rem;
+}
+
+.jm-empty p {
+  margin: 0;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+/* Job cards */
+
+.jm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jm-card {
+  min-width: 0;
+  padding: 24px;
+
+  background: #080b12;
+  border: 1px solid #273548;
+  border-radius: 15px;
+
+  transition: border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.jm-card:hover {
+  border-color: #22c7f5;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(34, 199, 245, 0.08);
+}
+
+.jm-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jm-icon {
+  font-size: 1.8rem;
+}
+
+.jm-score {
+  padding: 7px 11px;
+
+  color: #67e8f9;
+  background: rgba(34, 199, 245, 0.1);
+
+  border: 1px solid rgba(34, 199, 245, 0.25);
+  border-radius: 20px;
+
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.jm-card h3 {
+  margin: 18px 0 10px;
+  color: #f1f5f9;
+  font-size: 1.3rem;
+}
+
+.jm-card > p {
+  color: #a8b8cc;
+  line-height: 1.7;
+}
+
+/* Matched skills */
+
+.jm-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.jm-skill-list span {
+  padding: 7px 10px;
+
+  color: #67e8f9;
+  background: #0b1724;
+
+  border: 1px solid #164e63;
+  border-radius: 7px;
+
+  font-size: 0.85rem;
+}
+
+.jm-card .jm-experience {
+  margin: 20px 0 0;
+  padding-top: 14px;
+
+  border-top: 1px solid #273548;
+
+  font-size: 0.9rem;
+}
+
+/* Disclaimer */
+
+.jm-disclaimer {
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto 0;
+
+  color: #7f8da3;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .jm-page {
+    padding: 45px 20px 35px;
+  }
+
+  .jm-header {
+    margin-bottom: 28px;
+  }
+
+  .jm-form {
+    padding: 24px;
+  }
+
+  .jm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .jm-page {
+    padding: 32px 14px;
+  }
+
+  .jm-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+
+  .jm-header h1 {
+    font-size: 2.1rem;
+  }
+
+  .jm-header > p {
+    font-size: 1rem;
+  }
+
+  .jm-form {
+    padding: 18px;
+    border-radius: 13px;
+  }
+
+  .jm-form textarea {
+    min-height: 120px;
+  }
+
+  .jm-results > h2 {
+    font-size: 1.4rem;
+  }
+
+  .jm-card {
+    padding: 19px;
+  }
+}

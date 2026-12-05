@@ -1,0 +1,269 @@
+.portfolio-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #080d16;
+  border: 1px solid #1e293b;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.12);
+}
+
+/* Card Header */
+
+.portfolio-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #1e293b;
+  background: #0b1220;
+}
+
+.portfolio-card-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.portfolio-card-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.portfolio-card-header-info h3 {
+  margin: 0 0 5px;
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-card-header-info p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Status Badge */
+
+.portfolio-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.portfolio-card-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+/* Card Content */
+
+.portfolio-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.portfolio-card-description {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Skills */
+
+.portfolio-card-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.portfolio-card-skill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Project Information */
+
+.portfolio-card-projects {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+}
+
+.portfolio-card-project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #102a43;
+  color: #38bdf8;
+  font-size: 17px;
+}
+
+.portfolio-card-project-info h4 {
+  margin: 0 0 4px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.portfolio-card-project-info p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Action Buttons */
+
+.portfolio-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.portfolio-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 100px;
+  padding: 11px 14px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.portfolio-card-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  background: #0c1929;
+}
+
+.portfolio-card-btn.primary {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.portfolio-card-btn.primary:hover {
+  background: #0369a1;
+  border-color: #38bdf8;
+}
+
+.portfolio-card-btn.danger {
+  color: #f87171;
+  border-color: #7f1d1d;
+  background: rgba(127, 29, 29, 0.12);
+}
+
+.portfolio-card-btn.danger:hover {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: #ef4444;
+}
+
+/* Empty State */
+
+.portfolio-card-empty {
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  color: #94a3b8;
+}
+
+.portfolio-card-empty h3 {
+  margin: 0 0 8px;
+  color: #e2e8f0;
+  font-size: 17px;
+}
+
+.portfolio-card-empty p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .portfolio-card {
+    border-radius: 14px;
+  }
+
+  .portfolio-card-header {
+    padding: 15px;
+  }
+
+  .portfolio-card-content {
+    padding: 15px;
+  }
+
+  .portfolio-card-header-info h3 {
+    font-size: 15px;
+  }
+
+  .portfolio-card-actions {
+    flex-direction: column;
+  }
+
+  .portfolio-card-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

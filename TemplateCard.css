@@ -1,0 +1,232 @@
+/* =======================================
+   TEMPLATE CARD BASE CONFIGURATION
+   ======================================= */
+
+.template-card {
+  background: #080d16;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card Interactive Hover Glow Effect */
+.template-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--template-accent) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 
+              0 0 20px var(--template-accent-glow) !important;
+}
+
+.template-card:hover h3 {
+  color: var(--template-accent);
+}
+
+/* =======================================
+   📸 DYNAMIC VECTOR GRAPHICS WRAPPER (PREVIEW)
+   ======================================= */
+
+.template-preview {
+  position: relative;
+  min-height: 190px;
+  padding: 15px;
+  background: #040713 !important; /* Premium dark glass */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Base style for rich mockup block */
+.template-mockup-inner {
+  width: 100%;
+  height: 140px;
+  background: #080d1e;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+/* Subtle zoom effect on inner mockup when card is hovered */
+.template-card:hover .template-mockup-inner {
+  transform: scale(1.03);
+}
+
+/* =======================================
+   💻 1. MODERN DEVELOPER STYLEOVER
+   ======================================= */
+.mock-header {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+}
+.mock-header .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mock-header .red { background: #ef4444; }
+.mock-header .yellow { background: #eab308; }
+.mock-header .green { background: #22c55e; }
+.mock-tab {
+  font-size: 8.5px;
+  color: #64748b;
+  margin-left: 6px;
+  font-family: monospace;
+}
+.mock-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5px;
+  text-align: left;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+.keyword { color: #f43f5e; font-weight: bold; }
+.property { color: #38bdf8; }
+.string { color: #10b981; }
+.indent { margin-left: 12px; }
+.tag-pill {
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  font-weight: bold;
+}
+.neon-blue {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border: 0.5px solid rgba(56, 189, 248, 0.3);
+}
+
+/* =======================================
+   📊 2. DATA ANALYST STYLEOVER
+   ======================================= */
+.chart-bars {
+  animation: growBars 1s ease-out;
+}
+.svg-donut {
+  transform: rotate(-90deg);
+  animation: drawDonut 1.2s ease-out;
+}
+@keyframes growBars {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to { transform: scaleY(1); }
+}
+
+/* =======================================
+   Popular Badge Style
+   ======================================= */
+.template-popular-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* =======================================
+   CARD CONTENT CONFIGURATION
+   ======================================= */
+
+.template-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.template-card-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.template-card-heading h3 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.template-category {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.template-card-content p {
+  margin: 14px 0 20px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* =======================================
+   interactive select template button
+   ======================================= */
+
+.template-select-btn {
+  margin-top: auto;
+  width: 100%;
+  background: transparent;
+  color: var(--btn-accent);
+  border: 1.5px solid var(--btn-accent);
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 13.5px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.template-select-btn:hover {
+  background: var(--btn-accent);
+  color: #000000 !important;
+  box-shadow: 0 0 15px var(--template-accent-glow);
+}
+
+.template-select-btn:active {
+  transform: scale(0.97);
+}
+
+/* Responsive configurations */
+@media (max-width: 480px) {
+  .template-preview {
+    min-height: 170px;
+    padding: 14px;
+  }
+
+  .template-card-content {
+    padding: 16px;
+  }
+
+  .template-card-heading h3 {
+    font-size: 17px;
+  }
+}

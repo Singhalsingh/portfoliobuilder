@@ -1,26 +1,14 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import HomePage from "./homepage";
-import CreatePortfolio from "./create";
-import Login from "./login";
-import Register from "./register";
-import Dashboard from "./dashboard"; // Import the new Dashboard component
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import "./style.css";
+import { GoogleOAuthProvider } from '@react-oauth/google'; // Google Provider Import Kiya
 
-// Global CSS is imported here to ensure styling is applied everywhere.
-import './style.css'; 
-
-ReactDOM.createRoot(document.getElementById('app')).render(
+ReactDOM.createRoot(document.getElementById("app")).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/create" element={<CreatePortfolio />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        {/* Added New Dashboard Route */}
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </BrowserRouter>
-  </React.StrictMode>,
+    {/* 🔑 Secure Google OAuth Client ID Wrapper */}
+    <GoogleOAuthProvider clientId="488520859951-q0jgirdek0ii4kq2s65jjir09d1qno6n.apps.googleusercontent.com">
+      <App />
+    </GoogleOAuthProvider>
+  </React.StrictMode>
 );

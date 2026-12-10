@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import "./styles/PortfoliOform.css";
+import "./styles/PortfolioForm.css";
+
 
 function PortfolioForm() {
   const navigate = useNavigate();

@@ -15,7 +15,7 @@ import Editor from "./editor";
 import MyPortfolio from "./myportfolio";
 import PublicPortfolio from "./publicPortfolio";
 import QualityScore from "./components/QualityScore";
-import ResumeBuilder from "./resumeBuilder";
+import ResumeBuilder from "./ResumeBuilder";
 import JobMatcher from "./jobMatcher";
 import Analytics from "./analytics";
 import Settings from "./settings";

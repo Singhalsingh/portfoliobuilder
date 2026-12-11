@@ -1,5 +1,5 @@
 import React from "react";
-import "../styles/TemplateCard.css";
+import "../styles/Templatecard.css";
 
 // 🎨 Custom dynamic mockups based on template IDs to replace blank lines
 const getRichMockupContent = (id, accentColor) => {

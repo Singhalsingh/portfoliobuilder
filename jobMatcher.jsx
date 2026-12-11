@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./styles/jobmatcher.css";
+import "./styles/Jobmatcher.css";
 
 function JobMatcher() {
   const [skills, setSkills] = useState("");

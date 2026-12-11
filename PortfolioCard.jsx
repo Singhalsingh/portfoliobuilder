@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/PortfolioCard.css";
+import "../styles/Portfoliocard.css";
 
 function PortfolioCard({ portfolio, onDelete }) {
   const navigate = useNavigate();

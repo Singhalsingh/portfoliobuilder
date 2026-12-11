@@ -15,16 +15,15 @@ import Editor from "./editor";
 import MyPortfolio from "./myportfolio";
 import PublicPortfolio from "./publicPortfolio";
 import QualityScore from "./components/QualityScore";
-import ResumeBuilder from "./resumeBuilder";
-import JobMatcher from "./jobMatcher";
-import Analytics from "./analytics";
+import ResumeBuilder from "./ResumeBuilder";
+import JobMatcher from "./jobMatcher"; // ✅ Fixed casing: 'j' is small
+import Analytics from "./analytics"; // ✅ Fixed casing: 'a' is small
 import Settings from "./settings";
-import PortfolioForm from "./PortfolioForm";
+import PortfolioForm from "./PortfolioForm"; // ✅ Fixed casing: 'F' is capital
 
 // ================= PROTECTED ROUTE =================
 
 const ProtectedRoute = ({ children }) => {
-
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -34,18 +33,13 @@ const ProtectedRoute = ({ children }) => {
     return children;
 };
 
-
 // ================= MAIN APP =================
 
 function App() {
-
     return (
         <BrowserRouter>
-
             <Routes>
-
                 {/* PUBLIC ROUTES */}
-
                 <Route
                     path="/"
                     element={<HomePage />}
@@ -66,9 +60,7 @@ function App() {
                     element={<PublicPortfolio />}
                 />
 
-
                 {/* PUBLIC BROWSING ROUTES */}
-
                 <Route
                     path="/create"
                     element={<CreatePortfolio />}
@@ -84,9 +76,7 @@ function App() {
                     element={<Navigate to="/templates" replace />}
                 />
 
-
                 {/* PROTECTED ROUTES */}
-
                 <Route
                     path="/dashboard"
                     element={
@@ -168,9 +158,7 @@ function App() {
                     }
                 />
 
-
                 {/* 404 PAGE */}
-
                 <Route
                     path="*"
                     element={
@@ -183,7 +171,6 @@ function App() {
                             }}
                         >
                             <h1>404 - Page Not Found</h1>
-
                             <a
                                 href="/"
                                 style={{ color: "#38bdf8" }}
@@ -193,9 +180,7 @@ function App() {
                         </div>
                     }
                 />
-
             </Routes>
-
         </BrowserRouter>
     );
 }

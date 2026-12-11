@@ -1,0 +1,262 @@
+/* Main Container */
+
+.cp-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 24px 60px;
+    background: var(--bg-main, #020304);
+    color: var(--text-main, #e5e7eb);
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+/* Navbar */
+
+.cp-navbar {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.cp-logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #e5e7eb;
+    white-space: nowrap;
+}
+
+.cp-logo span {
+    color: #38bdf8;
+}
+
+.cp-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.cp-nav-links a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.cp-nav-links a:hover {
+    color: #38bdf8;
+}
+
+.cp-nav-links .cp-nav-btn {
+    padding: 11px 22px;
+    border: 1px solid #38bdf8;
+    border-radius: 7px;
+    color: #38bdf8;
+}
+
+.cp-nav-links .cp-nav-btn:hover {
+    background: #38bdf8;
+    color: #020304;
+}
+
+/* Main Content */
+
+.cp-main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Heading */
+
+.cp-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cp-heading h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.cp-heading h1 span {
+    color: #38bdf8;
+}
+
+.cp-heading p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-subtle, #94a3b8);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Form Card */
+
+.cp-form-card {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--card-bg, #0f172a);
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* Form Groups */
+
+.cp-form-group {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.cp-form-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main, #e5e7eb);
+    margin-bottom: 10px;
+}
+
+.cp-form-group input,
+.cp-form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 15px;
+    background: var(--bg-main, #020304);
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 8px;
+    color: var(--text-main, #e5e7eb);
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.cp-form-group input {
+    min-height: 50px;
+}
+
+.cp-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.cp-form-group input:focus,
+.cp-form-group textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.cp-form-group input::placeholder,
+.cp-form-group textarea::placeholder {
+    color: #64748b;
+}
+
+/* Submit Button */
+
+.cp-submit-btn {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 5px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cp-submit-btn:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(56, 189, 248, 0.2);
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 768px) {
+
+    .cp-container {
+        padding: 90px 20px 40px;
+    }
+
+    .cp-navbar {
+        margin-bottom: 40px;
+    }
+
+    .cp-heading h1 {
+        font-size: 34px;
+    }
+
+    .cp-heading p {
+        font-size: 15px;
+    }
+
+    .cp-form-card {
+        padding: 30px;
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    .cp-container {
+        padding: 85px 15px 35px;
+    }
+
+    .cp-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .cp-logo {
+        font-size: 21px;
+    }
+
+    .cp-nav-links {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .cp-heading h1 {
+        font-size: 29px;
+    }
+
+    .cp-heading p {
+        font-size: 14px;
+    }
+
+    .cp-form-card {
+        padding: 22px 17px;
+        border-radius: 12px;
+    }
+
+    .cp-form-group label {
+        font-size: 14px;
+    }
+
+    .cp-form-group input,
+    .cp-form-group textarea {
+        font-size: 14px;
+    }
+
+    .cp-submit-btn {
+        font-size: 15px;
+    }
+}

@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import TemplateCard from "./components/TemplateCard";
-import "./styles/template.css";
+import "./styles/Template.css";
 
 // Dynamic keys ko PublicPortfolio ke mapping styles se fully align kar diya hai
 const templates = [

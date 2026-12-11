@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./styles/editor.css";
+import "./styles/Editor.css";
 
 function Editor() {
   const navigate = useNavigate();

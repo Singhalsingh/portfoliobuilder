@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './styles/resumebuilder.css';
+import './styles/resumeBuilder.css';
 import { Link } from 'react-router-dom';
 
 const initialResume = {

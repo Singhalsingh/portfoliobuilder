@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import "./styles/PublicPortfolio.css";
+import "./styles/publicPortfolio.css";
 
 // Aapke 6 Templates ka Configuration
 const TEMPLATES = {

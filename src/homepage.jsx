@@ -799,6 +799,13 @@ const HomePage = () => {
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const navLinkStyle = {
+    textDecoration: "none",
+    color: "#9ca3af",
+    fontSize: "1rem",
+    fontWeight: "500",
+  };
+
   return (
     <>
       <style>{`
@@ -808,7 +815,7 @@ const Navbar = () => {
           left: 0;
           width: 100%;
           box-sizing: border-box;
-          padding: 1rem 2rem;
+          padding: 1.5rem 4rem;
           background-color: #000000;
           display: flex;
           justify-content: space-between;
@@ -818,7 +825,7 @@ const Navbar = () => {
         }
         .hp-nav-links {
           display: flex;
-          gap: 1.5rem;
+          gap: 2rem;
           align-items: center;
         }
         .hp-nav-toggle {
@@ -829,9 +836,10 @@ const Navbar = () => {
           font-size: 1.75rem;
           cursor: pointer;
         }
+
         @media (max-width: 768px) {
           .hp-navbar {
-            padding: 1rem 1.25rem;
+            padding: 1rem 1.5rem;
           }
           .hp-nav-toggle {
             display: block;
@@ -856,12 +864,13 @@ const Navbar = () => {
           .hp-nav-links a {
             width: 100%;
             padding: 0.5rem 0;
+            display: block;
           }
         }
       `}</style>
 
       <nav className="hp-navbar">
-        <div style={{ fontSize: "1.4rem", fontWeight: "bold" }}>
+        <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
           Portfolio<span style={{ color: "#38bdf8" }}>Builder</span>
         </div>
 
@@ -912,9 +921,9 @@ const Navbar = () => {
               textDecoration: "none",
               backgroundColor: "#38bdf8",
               color: "#000",
-              padding: "0.5rem 1.2rem",
+              padding: "0.6rem 1.5rem",
               borderRadius: "99px",
-              fontWeight: "600",
+              fontWeight: "60",
               display: "inline-block",
             }}
           >
@@ -926,12 +935,9 @@ const Navbar = () => {
   );
 };
 
-
-
 // ================= FOOTER =================
 
 const Footer = () => (
-
   <footer style={{
     padding: '3rem 4rem',
     borderTop: '1px solid #1f2937',
@@ -940,11 +946,8 @@ const Footer = () => (
     position: 'relative',
     zIndex: 1
   }}>
-
     © 2026 Portfolio Builder AI. Created for You.
-
   </footer>
-
 );
 
 

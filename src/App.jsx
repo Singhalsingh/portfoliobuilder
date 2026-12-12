@@ -15,7 +15,7 @@ import Editor from "./editor";
 import MyPortfolio from "./myportfolio";
 import PublicPortfolio from "./publicPortfolio";
 import QualityScore from "./components/QualityScore";
-import ResumeBuilder from "./ResumeBuilder";
+import ResumeBuilder from "./resumeBuilder";
 import JobMatcher from "./jobMatcher"; // ✅ Fixed casing: 'j' is small
 import Analytics from "./analytics"; // ✅ Fixed casing: 'a' is small
 import Settings from "./settings";

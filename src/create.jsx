@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import './CreatePortfolio.css';
 import { Link, useNavigate } from 'react-router-dom';
 
+// 🌐 Dynamic API URL setup (Local me Localhost aur Production me Render ka Live URL)
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:5000' 
+    : 'https://portfolio-builder-backend-jdhz.onrender.com'; // 👈 Live Render URL Connected
+
 const CreatePortfolio = () => {
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
@@ -28,7 +33,7 @@ const CreatePortfolio = () => {
             if (!token) return; // Login nahi hai toh normal blank form render hoga
 
             try {
-                const response = await fetch("http://localhost:5000/api/portfolio/my-portfolio", {
+                const response = await fetch(`${API_BASE_URL}/api/portfolio/my-portfolio`, { // 👈 Fixed: Using dynamic URL
                     method: "GET",
                     headers: {
                         "Authorization": `Bearer ${token}`,
@@ -91,7 +96,7 @@ const CreatePortfolio = () => {
                 selectedTemplate: localStorage.getItem("selectedTemplate") || "modern-developer"
             };
 
-            const response = await fetch("http://localhost:5000/api/portfolio/save", {
+            const response = await fetch(`${API_BASE_URL}/api/portfolio/save`, { // 👈 Fixed: Using dynamic URL
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -157,7 +162,7 @@ const CreatePortfolio = () => {
                 boxSizing: 'border-box'
             }}
         >
-            {/* Navbar Section (Exactly top par chipka diya) */}
+            {/* Navbar Section */}
             <header 
                 className="cp-navbar"
                 style={{

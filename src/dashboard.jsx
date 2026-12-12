@@ -4,10 +4,18 @@ import { Link, useNavigate } from "react-router-dom";
 import "./style.css";
 import "./styles/dashboard.css";
 
+// 🌐 Live Render Backend API URL
+const API_BASE_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:5000'
+    : 'https://portfolio-builder-backend-jdhz.onrender.com';
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(true);
+
+  // 🍔 Mobile Menu State
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // 🛡️ 1. Fetch Logged-in User Session Dynamic Data
   const [user, setUser] = useState(null);
@@ -23,34 +31,19 @@ const Dashboard = () => {
   // Dynamic Hover state for Logout Button
   const [logoutHover, setLogoutHover] = useState(false);
 
-  // Demo portfolio data
-  const [portfolios, setPortfolios] = useState([
-    {
-      id: 1,
-      title: "My Awesome Portfolio",
-      status: "Published",
-      lastUpdated: "2026-09-11",
-      completion: 85,
-    },
-    {
-      id: 2,
-      title: "Developer Sample",
-      status: "Draft",
-      lastUpdated: "2026-09-10",
-      completion: 60,
-    },
-  ]);
+  // ☁️ Real-time portfolio data fetched from MongoDB Atlas (Initially empty)
+  const [portfolios, setPortfolios] = useState([]);
 
-  // 🛡️ 2. Route Guard & Session Handler Hook
+  // 🛡️ 2. Route Guard, Session Handler, & Real-Time Data Fetch Hook
   useEffect(() => {
     const token = localStorage.getItem("token");
     const storedUser = localStorage.getItem("user");
 
-    // Agar token ya user credentials missing hain, toh login page par dhakel do
+    // Agar token ya user credentials missing hain, toh login page par bhej do
     if (!token || !storedUser) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      localStorage.removeItem("dashboardProfile"); // Clear old cache name
+      localStorage.removeItem("dashboardProfile");
       navigate("/login", { replace: true });
       return;
     }
@@ -65,6 +58,42 @@ const Dashboard = () => {
         name: savedProfile?.name || parsedUser.fullName || "User",
         image: savedProfile?.image || "",
       });
+
+      // 📥 FETCH REAL-TIME PORTFOLIOS FROM DATABASE
+      const fetchRealTimePortfolios = async () => {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/portfolio`, {
+            method: "GET",
+            headers: {
+              "Authorization": `Bearer ${token}`
+            }
+          });
+          const data = await response.json();
+
+          if (response.ok && data.success && data.portfolio) {
+            // MongoDB single portfolio ko array me wrap kiya taaki progress tiles map ho sakein
+            const completionRate = data.portfolio.skills ? 90 : 50; // Dynamic progress score calculation
+            setPortfolios([
+              {
+                id: data.portfolio._id || 1,
+                title: data.portfolio.title || "My Live Portfolio",
+                status: "Published",
+                lastUpdated: data.portfolio.updatedAt 
+                  ? new Date(data.portfolio.updatedAt).toLocaleDateString()
+                  : "Recently",
+                completion: completionRate,
+              }
+            ]);
+          } else {
+            setPortfolios([]);
+          }
+        } catch (error) {
+          console.error("Error fetching real-time portfolios:", error);
+        }
+      };
+
+      fetchRealTimePortfolios();
+
     } catch (e) {
       console.error("Session parse error:", e);
       navigate("/login", { replace: true });
@@ -93,7 +122,7 @@ const Dashboard = () => {
 
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    localStorage.removeItem("dashboardProfile"); // Dynamic cache name clean up
+    localStorage.removeItem("dashboardProfile");
 
     navigate("/login", { replace: true });
   };
@@ -150,14 +179,12 @@ const Dashboard = () => {
     const confirmed = window.confirm("Are you sure you want to delete this portfolio?");
     if (!confirmed) return;
 
-    setPortfolios((previous) =>
-      previous.filter((portfolio) => portfolio.id !== id)
-    );
+    setPortfolios([]);
   };
 
   // Edit portfolio
   const editPortfolio = (id) => {
-    navigate(`/form?id=${id}`);
+    navigate(`/create`); // Dynamic redirect to form/create
   };
 
   // Statistics
@@ -186,25 +213,82 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
+      {/* 📱 Custom CSS Sheet to fix Mobile Header Toggle & Sidebar design instantly */}
+      <style>{`
+        /* Hamburger menu button */
+        .mobile-hamburger {
+          display: none;
+          background: none;
+          border: none;
+          color: #ffffff;
+          font-size: 1.8rem;
+          cursor: pointer;
+          z-index: 200;
+        }
+
+        /* Mobile specific media query updates */
+        @media (max-width: 768px) {
+          .mobile-hamburger {
+            display: block !important; /* Show Hamburger only on Mobile screens */
+          }
+          .navbar {
+            position: relative;
+            padding: 1.25rem 5% !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .nav-links {
+            display: ${menuOpen ? "flex !important" : "none !important"}; /* Collapsible menu */
+            flex-direction: column !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            width: 100% !important;
+            background: #090e1a !important; /* Premium dark background */
+            padding: 1.5rem !important;
+            gap: 1.25rem !important;
+            box-sizing: border-box;
+            border-bottom: 2px solid #1e293b;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            align-items: center !important;
+            z-index: 150 !important;
+          }
+          .dashboard-profile {
+            flex-direction: row !important;
+            gap: 10px !important;
+          }
+        }
+      `}</style>
+
       {/* NAVBAR */}
       <header className="navbar">
         <Link to="/" className="logo">
           Portfolio <span>Builder</span>
         </Link>
 
-        <nav className="nav-links" style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
-          <Link to="/">Home</Link>
-          <Link to="/templates">Templates</Link>
+        {/* Hamburger Icon for Mobile */}
+        <button 
+          className="mobile-hamburger" 
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+
+        <nav className="nav-links">
+          <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
+          <Link to="/templates" onClick={() => setMenuOpen(false)}>Templates</Link>
 
           {/* PROFILE ICON */}
-          <div
-            className="dashboard-profile"
-            style={{ display: "flex", alignItems: "center", gap: "10px" }}
-          >
+          <div className="dashboard-profile" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <button
               type="button"
               className="dashboard-avatar"
-              onClick={() => setIsEditingProfile((previous) => !previous)}
+              onClick={() => {
+                setIsEditingProfile((previous) => !previous);
+                setMenuOpen(false);
+              }}
               title="Edit profile"
               aria-label="Edit profile"
               style={{
@@ -214,46 +298,40 @@ const Dashboard = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                flexShrink: 0,
+                flexShrink: 0,                  // Prevents squeezing/flattening on mobile screens
                 border: "2px solid #38bdf8",
                 background: "rgba(56, 189, 248, 0.1)",
                 cursor: "pointer",
                 padding: "0",
-                overflow: "hidden",
+                overflow: "hidden"
               }}
             >
               {profile.image ? (
-                <img
-                  src={profile.image}
-                  alt="Profile"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
+                <img src={profile.image} alt="Profile" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               ) : (
-                <span
-                  style={{
-                    fontSize: "1rem",
-                    fontWeight: "bold",
-                    color: "#38bdf8",
-                  }}
-                >
+                <span style={{ fontSize: "1rem", fontWeight: "bold", color: "#38bdf8" }}>
                   {displayName.charAt(0).toUpperCase()}
                 </span>
               )}
             </button>
 
-            <span className="dashboard-profile-name">{displayName}</span>
+            <span className="dashboard-profile-name">
+              {displayName}
+            </span>
           </div>
 
+          {/* Logout Button */}
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => {
+              handleLogout();
+              setMenuOpen(false);
+            }}
             onMouseEnter={() => setLogoutHover(true)}
             onMouseLeave={() => setLogoutHover(false)}
             style={{
               border: "1.5px solid #f43f5e",
-              background: logoutHover
-                ? "#f43f5e"
-                : "rgba(244, 63, 94, 0.08)",
+              background: logoutHover ? "#f43f5e" : "rgba(244, 63, 94, 0.08)",
               color: logoutHover ? "#ffffff" : "#f43f5e",
               cursor: "pointer",
               fontFamily: "inherit",
@@ -269,9 +347,7 @@ const Dashboard = () => {
               width: "auto",
               minWidth: "90px",
               height: "36px",
-              boxShadow: logoutHover
-                ? "0 4px 15px rgba(244, 63, 94, 0.45)"
-                : "none",
+              boxShadow: logoutHover ? "0 4px 15px rgba(244, 63, 94, 0.45)" : "none",
               transform: logoutHover ? "translateY(-1.5px)" : "none",
             }}
           >
@@ -336,7 +412,7 @@ const Dashboard = () => {
           </section>
         )}
 
-        {/* STATISTICS */}
+        {/* STATISTICS (Now fully real-time & aligned) */}
         <section className="dashboard-stats">
           <div className="dashboard-stat-card">
             <p>Total Portfolios</p>

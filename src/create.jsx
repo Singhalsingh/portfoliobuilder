@@ -33,7 +33,8 @@ const CreatePortfolio = () => {
             if (!token) return; // Login nahi hai toh normal blank form render hoga
 
             try {
-                const response = await fetch(`${API_BASE_URL}/api/portfolio/my-portfolio`, { // 👈 Fixed: Using dynamic URL
+                // 👈 Fixed: GET `/api/portfolio/my-portfolio` ki jagah `/api/portfolio` use kiya
+                const response = await fetch(`${API_BASE_URL}/api/portfolio`, { 
                     method: "GET",
                     headers: {
                         "Authorization": `Bearer ${token}`,
@@ -96,7 +97,8 @@ const CreatePortfolio = () => {
                 selectedTemplate: localStorage.getItem("selectedTemplate") || "modern-developer"
             };
 
-            const response = await fetch(`${API_BASE_URL}/api/portfolio/save`, { // 👈 Fixed: Using dynamic URL
+            // 👈 Fixed: POST `/api/portfolio/save` ki jagah direct `/api/portfolio` use kiya
+            const response = await fetch(`${API_BASE_URL}/api/portfolio`, { 
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

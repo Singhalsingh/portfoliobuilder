@@ -13,7 +13,7 @@ import Dashboard from "./dashboard";
 import Templates from "./templates";
 import Editor from "./editor";
 import MyPortfolio from "./myportfolio";
-import PublicPortfolio from "./PublicPortFolio";
+import PublicPortfolio from "./PublicPortfolio";
 import QualityScore from "./components/QualityScore";
 import ResumeBuilder from "./resumeBuilder";
 import JobMatcher from "./jobMatcher"; // ✅ Fixed casing: 'j' is small

@@ -275,7 +275,7 @@ function ResumeBuilder() {
                     <input id="rb-email" name="email" value={resume.email} onChange={handleChange} placeholder="you@example.com" />
 
                     <label htmlFor="rb-phone">Phone</label>
-                    <input id="rb-phone" name="phone" value={resume.phone} onChange={handleChange} placeholder="e.g. +91 9876543210" />
+                    <input id="rb-phone" name="phone" value={resume.phone} onChange={handleChange} placeholder="e.g. +91 9000000000" />
 
                     <label htmlFor="rb-location">Location</label>
                     <input id="rb-location" name="location" value={resume.location} onChange={handleChange} placeholder="City, State" />
@@ -285,19 +285,19 @@ function ResumeBuilder() {
 
                     {/* 🎓 1. Graduation Details */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
-                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (BCA / College)</h4>
+                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (College)</h4>
                         
                         <label>Degree / Program Name</label>
-                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="e.g. Bachelor of Computer Applications (BCA)" />
+                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="" />
 
                         <label>Institution / University Name</label>
-                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="e.g. Invertis University, Bareilly" />
+                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="" />
 
                         <label>Score / CGPA</label>
-                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="e.g. CGPA: 7.8" />
+                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="" />
 
                         <label>Duration (Years)</label>
-                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="e.g. 2024 – 2027" />
+                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* 🏫 2. Class XII Details */}
@@ -305,16 +305,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class XII (Intermediate)</h4>
                         
                         <label>Degree / Stream</label>
-                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="e.g. Intermediate (Class XII)" />
+                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="" />
 
                         <label>School Name</label>
-                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="Enter School Name" />
+                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="" />
 
                         <label>Score / Percentage</label>
-                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="e.g. 75%" />
+                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="e.g. 2022 – 2023" />
+                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* 🎒 3. Class X Details */}
@@ -322,16 +322,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class X (High School)</h4>
                         
                         <label>Degree / Certificate Name</label>
-                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="e.g. High School (Class X)" />
+                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="" />
 
                         <label>School Name</label>
-                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="Enter School Name" />
+                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="" />
 
                         <label>Score / Percentage</label>
-                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="e.g. 82%" />
+                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="e.g. 2020 – 2021" />
+                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     <label htmlFor="rb-skills" style={{ marginTop: '15px' }}>Technical Skills</label>
@@ -345,7 +345,7 @@ function ResumeBuilder() {
 
                     {/* 📜 Certifications Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
-                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>📜 Certifications & Achievements</h4>
+                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Certifications & Achievements</h4>
                         <label htmlFor="rb-certifications">Add Certificates (Each on a new line)</label>
                         <textarea 
                             id="rb-certifications" 
@@ -359,7 +359,7 @@ function ResumeBuilder() {
 
                     {/* 👑 Leadership & Achievements Box (NEWLY ADDED IN FORM) */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px', marginBottom: '10px' }}>
-                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>👑 Leadership & Achievements</h4>
+                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Leadership & Achievements</h4>
                         <label htmlFor="rb-leadership">Add Details (Each on a new line)</label>
                         <textarea 
                             id="rb-leadership" 

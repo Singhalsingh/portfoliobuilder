@@ -437,13 +437,13 @@ function ResumeBuilder() {
                     {/* 🛠️ Fixed Action Buttons Grid with Spacing & Premium Hovers */}
                     <div className="rb-actions" style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '1.5rem' }}>
                         <button type="button" className="cool-action-btn cool-save-db" onClick={handleSave} disabled={saving}>
-                            {saving ? "Saving..." : "💾 Save to DB"}
+                            {saving ? "Saving..." : " Save to DB"}
                         </button>
                         <button type="button" className="cool-action-btn cool-save-pdf" onClick={handlePrintPDF}>
-                            📄 Save PDF
+                             Save PDF
                         </button>
                         <button type="button" className="cool-action-btn cool-save-word" onClick={handleDownloadWord}>
-                            📝 Save Word
+                             Save Word
                         </button>
                     </div>
 
@@ -463,14 +463,14 @@ function ResumeBuilder() {
                             onClick={handlePrintPDF} 
                             style={{ backgroundColor: '#ef4444', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 14px', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer' }}
                         >
-                            📄 Save PDF
+                             Save PDF
                         </button>
                         <button 
                             type="button" 
                             onClick={handleDownloadWord} 
                             style={{ backgroundColor: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 14px', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer' }}
                         >
-                            📝 Save Word (.doc)
+                             Save Word (.doc)
                         </button>
                     </div>
 

@@ -112,7 +112,18 @@ function Editor() {
 
       {message && <div className="editor-success">{message}</div>}
 
-      <section className="editor-workspace">
+      {/* 🛠️ Fixed: Dynamic grid layout applied inline based on editMode */}
+      <section 
+        className={`editor-workspace ${editMode ? "split-view" : "full-view"}`}
+        style={{
+          display: "grid",
+          gridTemplateColumns: editMode ? "350px 1fr" : "1fr", // Jab edit mode off ho, tab single column ho jaye
+          gap: "2rem",
+          transition: "grid-template-columns 0.3s ease",
+          width: "100%",
+          maxWidth: "100%"
+        }}
+      >
         {editMode && (
           <aside className="editor-sidebar">
             <h2>Edit Details</h2>
@@ -196,7 +207,15 @@ function Editor() {
           </aside>
         )}
 
-        <div className="editor-preview">
+        {/* 🛠️ Fixed: Made sure preview container expands to 100% width when sidebar is hidden */}
+        <div 
+          className="editor-preview"
+          style={{
+            width: "100%",
+            maxWidth: "100%",
+            flex: "1"
+          }}
+        >
           <div className="editor-preview-bar">
             <span>LIVE PREVIEW</span>
             <span className="editor-template-badge">
@@ -204,7 +223,13 @@ function Editor() {
             </span>
           </div>
 
-          <div className="portfolio-live-preview">
+          <div 
+            className="portfolio-live-preview"
+            style={{
+              width: "100%",
+              maxWidth: "100%"
+            }}
+          >
             <nav className="live-portfolio-nav">
               <span className="live-portfolio-logo">
                 {portfolio.name || "My Portfolio"}

@@ -77,13 +77,13 @@ function ResumeBuilder() {
                 class12Duration: "2022 – 2023",
 
                 // Class X
-                class10Degree: "High School (Class X)",
-                class10Institution: "Saraswati Vidya Mandir, Bareilly",
-                class10Score: "70.1%",
-                class10Duration: "2020 – 2021",
+                class10Degree: "",
+                class10Institution: "",
+                class10Score: "",
+                class10Duration: "",
 
                 experience: draft?.experience || "",
-                projects: "Skillbridge – Skill Development Platform\n• Built a responsive platform that bridges the gap between industry requirements and job-market demand.\n• Integrated MongoDB Atlas, APIs, and Google OAuth.",
+                projects: "",
                 projectlink: draft?.projectlink || "",
                 linkedin: draft?.linkedin || "",
                 github: draft?.github || "",
@@ -199,16 +199,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (BCA / College)</h4>
                         
                         <label>Degree / Program Name</label>
-                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="e.g. Bachelor of Computer Applications (BCA)" />
+                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="" />
 
                         <label>Institution / University Name</label>
-                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="e.g. Invertis University, Bareilly" />
+                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="" />
 
                         <label>Score / CGPA</label>
-                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="e.g. CGPA: 7.2" />
+                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="" />
 
                         <label>Duration (Years)</label>
-                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="e.g. 2024 – 2027" />
+                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* 🏫 2. Class XII Details */}
@@ -216,16 +216,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class XII (Intermediate)</h4>
                         
                         <label>Degree / Stream</label>
-                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="e.g. Intermediate (Class XII - PCM)" />
+                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="" />
 
                         <label>School Name</label>
-                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="e.g. Saraswati Vidya Mandir" />
+                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="" />
 
                         <label>Score / Percentage</label>
-                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="e.g. 70%" />
+                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="e.g. 2022 – 2023" />
+                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* 🎒 3. Class X Details */}
@@ -233,16 +233,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class X (High School)</h4>
                         
                         <label>Degree / Certificate Name</label>
-                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="e.g. High School (Class X)" />
+                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="" />
 
                         <label>School Name</label>
-                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="e.g. Saraswati Vidya Mandir" />
+                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="" />
 
                         <label>Score / Percentage</label>
-                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="e.g. 75%" />
+                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="e.g. 2020 – 2021" />
+                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     <label htmlFor="rb-skills">Technical Skills</label>

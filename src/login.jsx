@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import './style.css';
 import { Link, useNavigate } from 'react-router-dom';
-import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google'; // 🚀 Import OAuth Provider & Login SDK
+import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
 
-// 🌐 Dynamic API URL setup (Local me Localhost aur Production me Render ka Live URL)
-const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:5000' 
-    : 'https://portfolio-builder-backend-jdhz.onrender.com';
+// 🌐 Live Render Backend API
+const API_BASE_URL = "https://portfolio-builder-backend-jdhz.onrender.com";
 
-// 🔑 Google Client ID (Local aur Environment se detect karne ke liye)
-const GOOGLE_CLIENT_ID = "488520859051-q0jgirdek0ii4kq2s65jjin09d1qno6n.apps.googleusercontent.com"; // 👈 Yahan '0' hona chahiye, '9' nahi!
- // Aapka client ID
+// 🔑 Aapki Exact Google Client ID
+const GOOGLE_CLIENT_ID = "488520859951-q0jgirdek0ii4kq2s65jjir09d1qno6n.apps.googleusercontent.com";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -31,7 +28,7 @@ const Login = () => {
         }));
     };
 
-    // STANDARD LOGIN API
+    // Standard Email/Password Login
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
@@ -45,9 +42,7 @@ const Login = () => {
             setLoading(true);
             const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
             });
 
@@ -57,11 +52,10 @@ const Login = () => {
                 throw new Error(data.message || 'Login failed');
             }
 
-            // Save JWT Token & User Details
             localStorage.setItem('token', data.token);
             localStorage.setItem('user', JSON.stringify(data.user));
 
-            alert(`Welcome back, ${data.user.fullName}!`);
+            alert(`Welcome back, ${data.user?.fullName || 'User'}!`);
             navigate('/dashboard');
 
         } catch (err) {
@@ -71,16 +65,14 @@ const Login = () => {
         }
     };
 
-    // 🚀 GOOGLE AUTH SUCCESS HANDLER
+    // 🚀 Google Login Success
     const handleGoogleSuccess = async (credentialResponse) => {
         setLoading(true);
         setError('');
         try {
             const response = await fetch(`${API_BASE_URL}/api/auth/google`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token: credentialResponse.credential })
             });
 
@@ -90,26 +82,24 @@ const Login = () => {
                 throw new Error(data.message || 'Google Sign-In failed.');
             }
 
-            // Save token and user info to LocalStorage
             localStorage.setItem('token', data.token);
             localStorage.setItem('user', JSON.stringify(data.user));
 
-            alert(`Welcome back, ${data.user.fullName}!`);
+            alert(`Welcome back, ${data.user?.fullName || 'User'}!`);
             navigate('/dashboard');
 
         } catch (err) {
-            setError(err.message || 'Google Authentication failed.');
+            setError(err.message || 'Google Authentication failed on server.');
         } finally {
             setLoading(false);
         }
     };
 
     const handleGoogleError = () => {
-        setError('Google Sign-In was unsuccessful. Please try again.');
+        setError('Google Sign-In was unsuccessful. Please check popup permissions.');
     };
 
     return (
-        // 🔒 Wrapped inside GoogleOAuthProvider
         <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
             <div
                 className="login-container"
@@ -120,8 +110,7 @@ const Login = () => {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    boxSizing: 'border-box',
-                    position: 'relative'
+                    boxSizing: 'border-box'
                 }}
             >
                 <header 
@@ -139,9 +128,7 @@ const Login = () => {
                     </div>
                     <nav className="auth-nav-links">
                         <Link to="/">Home</Link>
-                        <Link to="/register" className="auth-nav-btn">
-                            Register
-                        </Link>
+                        <Link to="/register" className="auth-nav-btn">Register</Link>
                     </nav>
                 </header>
 
@@ -157,24 +144,11 @@ const Login = () => {
                         flex: '1'
                     }}
                 >
-                    <h1
-                        style={{
-                            fontSize: '3rem',
-                            fontWeight: '900',
-                            color: 'var(--text-main)',
-                            marginBottom: '0.75rem'
-                        }}
-                    >
+                    <h1 style={{ fontSize: '3rem', fontWeight: '900', color: 'var(--text-main)', marginBottom: '0.75rem' }}>
                         Welcome <span>Back</span>
                     </h1>
 
-                    <p
-                        style={{
-                            fontSize: '1.1rem',
-                            color: 'var(--text-subtle)',
-                            marginBottom: '2rem'
-                        }}
-                    >
+                    <p style={{ fontSize: '1.1rem', color: 'var(--text-subtle)', marginBottom: '2rem' }}>
                         Enter your credentials below to access your account.
                     </p>
 
@@ -193,16 +167,8 @@ const Login = () => {
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)'
                         }}
                     >
-                        {/* Email */}
                         <div style={{ marginBottom: '1.25rem' }}>
-                            <label
-                                style={{
-                                    display: 'block',
-                                    color: 'var(--text-main)',
-                                    marginBottom: '0.5rem',
-                                    fontSize: '1rem'
-                                }}
-                            >
+                            <label style={{ display: 'block', color: 'var(--text-main)', marginBottom: '0.5rem', fontSize: '1rem' }}>
                                 Email Address
                             </label>
                             <input
@@ -225,16 +191,8 @@ const Login = () => {
                             />
                         </div>
 
-                        {/* Password */}
                         <div style={{ marginBottom: '1.75rem' }}>
-                            <label
-                                style={{
-                                    display: 'block',
-                                    color: 'var(--text-main)',
-                                    marginBottom: '0.5rem',
-                                    fontSize: '1rem'
-                                }}
-                            >
+                            <label style={{ display: 'block', color: 'var(--text-main)', marginBottom: '0.5rem', fontSize: '1rem' }}>
                                 Password
                             </label>
                             <input
@@ -258,19 +216,11 @@ const Login = () => {
                         </div>
 
                         {error && (
-                            <p
-                                style={{
-                                    color: '#ef4444',
-                                    marginBottom: '1.25rem',
-                                    textAlign: 'center',
-                                    fontSize: '0.9rem'
-                                }}
-                            >
+                            <p style={{ color: '#ef4444', marginBottom: '1.25rem', textAlign: 'center', fontSize: '0.9rem' }}>
                                 {error}
                             </p>
                         )}
 
-                        {/* Login Button */}
                         <button
                             type="submit"
                             disabled={loading}
@@ -291,7 +241,6 @@ const Login = () => {
                             {loading ? 'Logging In...' : 'Log In'}
                         </button>
 
-                        {/* Styled Google Login Button layout */}
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '1.25rem', gap: '1rem' }}>
                             <div style={{ color: 'var(--text-subtle)', fontSize: '0.85rem', letterSpacing: '1px' }}>─ OR ─</div>
                             <GoogleLogin
@@ -305,45 +254,14 @@ const Login = () => {
                             />
                         </div>
 
-                        <div
-                            style={{
-                                textAlign: 'center',
-                                color: 'var(--text-subtle)',
-                                fontSize: '0.9rem',
-                                marginTop: '1.5rem'
-                            }}
-                        >
+                        <div style={{ textAlign: 'center', color: 'var(--text-subtle)', fontSize: '0.9rem', marginTop: '1.5rem' }}>
                             <span>New here?</span>
-                            <Link
-                                to="/register"
-                                style={{
-                                    color: 'var(--accent)',
-                                    marginLeft: '0.5rem',
-                                    textDecoration: 'none',
-                                    fontWeight: 'bold'
-                                }}
-                            >
+                            <Link to="/register" style={{ color: 'var(--accent)', marginLeft: '0.5rem', textDecoration: 'none', fontWeight: 'bold' }}>
                                 Create an account
                             </Link>
                         </div>
                     </form>
                 </main>
-
-                <footer
-                    className="footer-area"
-                    style={{
-                        padding: '1.5rem',
-                        textAlign: 'center',
-                        borderTop: '1px solid var(--border-color)',
-                        marginTop: 'auto',
-                        width: '100%',
-                        maxWidth: '1400px'
-                    }}
-                >
-                    <p style={{ color: 'var(--text-subtle)', fontSize: '0.85rem' }}>
-                        &copy; 2026 Portfolio Builder AI. Created for the future.
-                    </p>
-                </footer>
             </div>
         </GoogleOAuthProvider>
     );

@@ -2,6 +2,11 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import "./styles/PortfolioForm.css";
 
+// 🌐 Dynamic API URL setup (Local me Localhost aur Production me Render ka Live URL)
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:5000' 
+    : 'https://portfolio-builder-backend-jdhz.onrender.com'; // 👈 Live Render URL configured
+
 function PortfolioForm() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -33,7 +38,7 @@ function PortfolioForm() {
       if (!token) return; // Login nahi hai toh normal blank form render hoga
 
       try {
-        const response = await fetch("http://localhost:5000/api/portfolio/my-portfolio", {
+        const response = await fetch(`${API_BASE_URL}/api/portfolio/my-portfolio`, { // 👈 Fixed: Using dynamic URL instead of localhost
           method: "GET",
           headers: {
             "Authorization": `Bearer ${token}`,
@@ -90,7 +95,7 @@ function PortfolioForm() {
         selectedTemplate, // Send the selected template style
       };
 
-      const response = await fetch("http://localhost:5000/api/portfolio/save", {
+      const response = await fetch(`${API_BASE_URL}/api/portfolio/save`, { // 👈 Fixed: Using dynamic URL instead of localhost
         method: "POST",
         headers: {
           "Content-Type": "application/json",

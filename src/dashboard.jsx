@@ -20,6 +20,9 @@ const Dashboard = () => {
 
   const [isEditingProfile, setIsEditingProfile] = useState(false);
 
+  // Dynamic Hover state for Logout Button
+  const [logoutHover, setLogoutHover] = useState(false);
+
   // Demo portfolio data
   const [portfolios, setPortfolios] = useState([
     {
@@ -189,42 +192,87 @@ const Dashboard = () => {
           Portfolio <span>Builder</span>
         </Link>
 
-        <nav className="nav-links">
+        <nav className="nav-links" style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
           <Link to="/">Home</Link>
           <Link to="/templates">Templates</Link>
 
           {/* PROFILE ICON */}
-          <div className="dashboard-profile">
+          <div
+            className="dashboard-profile"
+            style={{ display: "flex", alignItems: "center", gap: "10px" }}
+          >
             <button
               type="button"
               className="dashboard-avatar"
               onClick={() => setIsEditingProfile((previous) => !previous)}
               title="Edit profile"
               aria-label="Edit profile"
+              style={{
+                width: "42px",
+                height: "42px",
+                borderRadius: "50%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                border: "2px solid #38bdf8",
+                background: "rgba(56, 189, 248, 0.1)",
+                cursor: "pointer",
+                padding: "0",
+                overflow: "hidden",
+              }}
             >
               {profile.image ? (
-                <img src={profile.image} alt="Profile" />
+                <img
+                  src={profile.image}
+                  alt="Profile"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               ) : (
-                <span>
+                <span
+                  style={{
+                    fontSize: "1rem",
+                    fontWeight: "bold",
+                    color: "#38bdf8",
+                  }}
+                >
                   {displayName.charAt(0).toUpperCase()}
                 </span>
               )}
             </button>
 
-            <span className="dashboard-profile-name">
-              {displayName}
-            </span>
+            <span className="dashboard-profile-name">{displayName}</span>
           </div>
 
-          {/* LOGOUT BUTTON */}
           <button
             type="button"
-            className="nav-btn"
             onClick={handleLogout}
+            onMouseEnter={() => setLogoutHover(true)}
+            onMouseLeave={() => setLogoutHover(false)}
             style={{
-              border: "none",
+              border: "1.5px solid #f43f5e",
+              background: logoutHover
+                ? "#f43f5e"
+                : "rgba(244, 63, 94, 0.08)",
+              color: logoutHover ? "#ffffff" : "#f43f5e",
               cursor: "pointer",
               fontFamily: "inherit",
+              padding: "7px 18px",
+              borderRadius: "50px",
+              fontWeight: "700",
+              fontSize: "0.85rem",
+              letterSpacing: "0.5px",
+              transition: "all 0.25s ease",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "auto",
+              minWidth: "90px",
+              height: "36px",
+              boxShadow: logoutHover
+                ? "0 4px 15px rgba(244, 63, 94, 0.45)"
+                : "none",
+              transform: logoutHover ? "translateY(-1.5px)" : "none",
             }}
           >
             Log Out

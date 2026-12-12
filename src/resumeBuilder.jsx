@@ -156,7 +156,7 @@ function ResumeBuilder() {
         await saveResumeToDatabase(true);
     };
 
-    // 🖨️ Save as PDF (Removes "Portfolio Builder" & Date from top automatically)
+    // 🖨️ Save as PDF
     const handlePrintPDF = async () => {
         await saveResumeToDatabase(false);
         const originalTitle = document.title;
@@ -217,12 +217,13 @@ function ResumeBuilder() {
 
     return (
         <main className="rb-page" style={{ paddingTop: '1.5rem', paddingBottom: '3rem', minHeight: '100vh', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
-            {/* 🛡️ PRINT CSS FIX: Hides Browser Date, "Portfolio Builder" Title, and URL completely */}
+            
+            {/* 🎨 PRINT CSS FIX & BUTTON STYLES INJECTED DIRECTLY */}
             <style>{`
                 @media print {
                     @page {
                         size: A4;
-                        margin: 0 !important; /* Removes browser top Date & Title header and bottom URL footer */
+                        margin: 0 !important;
                     }
                     body {
                         margin: 0 !important;
@@ -236,10 +237,66 @@ function ResumeBuilder() {
                         box-shadow: none !important;
                         border: none !important;
                         margin: 0 !important;
-                        padding: 15mm 18mm !important; /* Clean inner margin inside the PDF */
+                        padding: 15mm 18mm !important;
                         width: 100% !important;
                         max-width: 100% !important;
                     }
+                }
+
+                /* 🚀 ELITE BUTTONS SYSTEM with dynamic premium hovers */
+                .cool-action-btn {
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    gap: 10px !important;
+                    height: 52px !important;            /* Smart height (no more fat blocky buttons) */
+                    padding: 0 20px !important;
+                    font-size: 0.95rem !important;
+                    font-weight: 700 !important;
+                    border-radius: 12px !important;     /* Smooth professional roundness */
+                    border: none !important;
+                    cursor: pointer !important;
+                    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                    width: 100% !important;              /* Fully responsive */
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+                    text-transform: none !important;
+                }
+
+                .cool-action-btn:active {
+                    transform: scale(0.97) !important;
+                }
+
+                /* 💾 Save to DB Button Style & Hover */
+                .cool-save-db {
+                    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+                    color: #ffffff !important;
+                }
+                .cool-save-db:hover {
+                    transform: translateY(-2px) !important;
+                    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4) !important;
+                    filter: brightness(1.1);
+                }
+
+                /* 📄 Save PDF Button Style & Hover */
+                .cool-save-pdf {
+                    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+                    color: #ffffff !important;
+                }
+                .cool-save-pdf:hover {
+                    transform: translateY(-2px) !important;
+                    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4) !important;
+                    filter: brightness(1.1);
+                }
+
+                /* 📝 Save Word Button Style & Hover */
+                .cool-save-word {
+                    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+                    color: #ffffff !important;
+                }
+                .cool-save-word:hover {
+                    transform: translateY(-2px) !important;
+                    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+                    filter: brightness(1.1);
                 }
             `}</style>
 
@@ -283,7 +340,7 @@ function ResumeBuilder() {
                     <label htmlFor="rb-summary">Objective / Summary</label>
                     <textarea id="rb-summary" name="summary" rows="4" value={resume.summary} onChange={handleChange} placeholder="Write a strong career objective..." />
 
-                    {/* 🎓 1. Graduation Details */}
+                    {/* Graduation Details */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (College)</h4>
                         
@@ -300,7 +357,7 @@ function ResumeBuilder() {
                         <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
                     </div>
 
-                    {/* 🏫 2. Class XII Details */}
+                    {/* Class XII Details */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class XII (Intermediate)</h4>
                         
@@ -317,7 +374,7 @@ function ResumeBuilder() {
                         <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
                     </div>
 
-                    {/* 🎒 3. Class X Details */}
+                    {/* Class X Details */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class X (High School)</h4>
                         
@@ -343,7 +400,7 @@ function ResumeBuilder() {
                     <label htmlFor="rb-projectlink">Project Links (Optional)</label>
                     <input id="rb-projectlink" name="projectlink" value={resume.projectlink} onChange={handleChange} placeholder="e.g. https://github.com/username/project" />
 
-                    {/* 📜 Certifications Box */}
+                    {/* Certifications Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Certifications & Achievements</h4>
                         <label htmlFor="rb-certifications">Add Certificates (Each on a new line)</label>
@@ -357,7 +414,7 @@ function ResumeBuilder() {
                         />
                     </div>
 
-                    {/* 👑 Leadership & Achievements Box (NEWLY ADDED IN FORM) */}
+                    {/* Leadership & Achievements Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px', marginBottom: '10px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Leadership & Achievements</h4>
                         <label htmlFor="rb-leadership">Add Details (Each on a new line)</label>
@@ -377,20 +434,20 @@ function ResumeBuilder() {
                     <label htmlFor="rb-github">GitHub URL</label>
                     <input id="rb-github" name="github" value={resume.github} onChange={handleChange} placeholder="https://github.com/username" />
 
-                    {/* Bottom Action Buttons */}
-                    <div className="rb-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '1.25rem' }}>
-                        <button type="button" className="rb-save-btn" onClick={handleSave} disabled={saving} style={{ flex: '1 1 140px' }}>
+                    {/* 🛠️ Fixed Action Buttons Grid with Spacing & Premium Hovers */}
+                    <div className="rb-actions" style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '1.5rem' }}>
+                        <button type="button" className="cool-action-btn cool-save-db" onClick={handleSave} disabled={saving}>
                             {saving ? "Saving..." : "💾 Save to DB"}
                         </button>
-                        <button type="button" className="rb-print-btn" onClick={handlePrintPDF} style={{ flex: '1 1 140px', backgroundColor: '#0284c7', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 14px', fontWeight: '600', cursor: 'pointer' }}>
+                        <button type="button" className="cool-action-btn cool-save-pdf" onClick={handlePrintPDF}>
                             📄 Save PDF
                         </button>
-                        <button type="button" className="rb-word-btn" onClick={handleDownloadWord} style={{ flex: '1 1 140px', backgroundColor: '#2563eb', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 14px', fontWeight: '600', cursor: 'pointer' }}>
+                        <button type="button" className="cool-action-btn cool-save-word" onClick={handleDownloadWord}>
                             📝 Save Word
                         </button>
                     </div>
 
-                    {savedMessage && <p className="rb-save-message" style={{ marginTop: '10px' }}>{savedMessage}</p>}
+                    {savedMessage && <p className="rb-save-message" style={{ marginTop: '15px', textAlign: 'center', color: '#38bdf8', fontWeight: 'bold' }}>{savedMessage}</p>}
                 </form>
 
                 {/* Right side: Symmetrical Preview Paper + Side Quick Save Bar */}
@@ -458,7 +515,7 @@ function ResumeBuilder() {
                                 <h3 className="section-title">EDUCATION</h3>
                                 <div className="education-grid" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     
-                                    {/* 🎓 A. Graduation */}
+                                    {/* A. Graduation */}
                                     {resume.gradDegree && resume.gradDegree.trim() && (
                                         <div className="edu-row" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'flex-start' }}>
                                             <div className="edu-left" style={{ textAlign: 'left', flex: '1' }}>
@@ -472,7 +529,7 @@ function ResumeBuilder() {
                                         </div>
                                     )}
 
-                                    {/* 🏫 B. Class XII */}
+                                    {/* B. Class XII */}
                                     {resume.class12Degree && resume.class12Degree.trim() && (
                                         <div className="edu-row" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: '4px', alignItems: 'flex-start' }}>
                                             <div className="edu-left" style={{ textAlign: 'left', flex: '1' }}>
@@ -486,7 +543,7 @@ function ResumeBuilder() {
                                         </div>
                                     )}
 
-                                    {/* 🎒 C. Class X */}
+                                    {/* C. Class X */}
                                     {resume.class10Degree && resume.class10Degree.trim() && (
                                         <div className="edu-row" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: '4px', alignItems: 'flex-start' }}>
                                             <div className="edu-left" style={{ textAlign: 'left', flex: '1' }}>
@@ -568,7 +625,7 @@ function ResumeBuilder() {
                             </section>
                         )}
 
-                        {/* 7. 👑 Leadership & Achievements (NEWLY ADDED IN PREVIEW) */}
+                        {/* 7. Leadership & Achievements */}
                         {resume.leadership && resume.leadership.trim() && (
                             <section className="resume-pdf-section">
                                 <h3 className="section-title">LEADERSHIP & ACHIEVEMENTS</h3>

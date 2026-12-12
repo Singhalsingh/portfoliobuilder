@@ -863,3 +863,60 @@ body {
   transform: scale(0.97) !important;
 }
 
+/* --- MOBILE RESPONSIVE CSS --- */
+@media (max-width: 768px) {
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 10px 20px;
+  }
+
+  /* Hamburger Toggle Button ko display karein */
+  .navbar-toggle {
+    display: block !important;
+    background: none;
+    border: none;
+    color: #e5e7eb;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+  }
+
+  /* Nav Links Layout for Mobile */
+  .nav-links {
+    display: none; /* By default hidden */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #020304; /* Dark Background */
+    border-bottom: 1px solid #1f2937;
+    padding: 20px;
+    gap: 15px;
+    z-index: 99;
+  }
+
+  /* Jab Toggle button click ho tab menu open ho */
+  .nav-links.nav-links-open {
+    display: flex !important;
+  }
+
+  .nav-links a, .nav-links button {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+  }
+}
+
+/* Desktop view par Hamburger button ko hide karein */
+@media (min-width: 769px) {
+  .navbar-toggle {
+    display: none !important;
+  }
+  .nav-links {
+    display: flex !important;
+  }
+}

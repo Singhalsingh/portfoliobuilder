@@ -794,81 +794,138 @@ const HomePage = () => {
 
 
 // ================= NAVBAR =================
+// ================= NAVBAR (RESPONSIVE) =================
 
-const Navbar = () => (
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  <nav style={{
-    position: 'fixed',
-    top: 0,
-    width: '100%',
-    boxSizing: 'border-box',
-    padding: '1.5rem 4rem',
-    backgroundColor: '#000',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    zIndex: 1000,
-    borderBottom: '1px solid #1f2937'
-  }}>
+  return (
+    <>
+      <style>{`
+        .hp-navbar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 1rem 2rem;
+          background-color: #000000;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          z-index: 1000;
+          border-bottom: 1px solid #1f2937;
+        }
+        .hp-nav-links {
+          display: flex;
+          gap: 1.5rem;
+          align-items: center;
+        }
+        .hp-nav-toggle {
+          display: none;
+          background: transparent;
+          border: none;
+          color: #ffffff;
+          font-size: 1.75rem;
+          cursor: pointer;
+        }
+        @media (max-width: 768px) {
+          .hp-navbar {
+            padding: 1rem 1.25rem;
+          }
+          .hp-nav-toggle {
+            display: block;
+          }
+          .hp-nav-links {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #000000;
+            border-bottom: 1px solid #1f2937;
+            padding: 1.5rem 1rem;
+            gap: 1.25rem;
+            text-align: center;
+            box-sizing: border-box;
+          }
+          .hp-nav-links.open {
+            display: flex;
+          }
+          .hp-nav-links a {
+            width: 100%;
+            padding: 0.5rem 0;
+          }
+        }
+      `}</style>
 
-    <div style={{
-      fontSize: '1.5rem',
-      fontWeight: 'bold'
-    }}>
-      Portfolio<span style={{
-        color: '#38bdf8'
-      }}>
-        Builder
-      </span>
-    </div>
+      <nav className="hp-navbar">
+        <div style={{ fontSize: "1.4rem", fontWeight: "bold" }}>
+          Portfolio<span style={{ color: "#38bdf8" }}>Builder</span>
+        </div>
 
-    <div style={{
-      display: 'flex',
-      gap: '2rem',
-      alignItems: 'center'
-    }}>
+        {/* Mobile Hamburger Toggle Button */}
+        <button
+          type="button"
+          className="hp-nav-toggle"
+          aria-label="Toggle menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
 
-      <a href="#features" style={navLinkStyle}>
-        Features
-      </a>
-
-      <a href="#about" style={navLinkStyle}>
-        About
-      </a>
-
-      <a href="#contact" style={navLinkStyle}>
-        Contact
-      </a>
-
-      <Link to="/dashboard" style={navLinkStyle}>
-        Dashboard
-      </Link>
-
-      <Link
-        to="/create"
-        style={{
-          textDecoration: 'none',
-          backgroundColor: '#38bdf8',
-          color: '#000',
-          padding: '0.6rem 1.5rem',
-          borderRadius: '99px',
-          fontWeight: '600'
-        }}
-      >
-        Get Started
-      </Link>
-
-    </div>
-
-  </nav>
-
-);
-
-
-const navLinkStyle = {
-  textDecoration: 'none',
-  color: '#9ca3af'
+        {/* Navigation Links */}
+        <div className={`hp-nav-links ${menuOpen ? "open" : ""}`}>
+          <a
+            href="#features"
+            style={navLinkStyle}
+            onClick={() => setMenuOpen(false)}
+          >
+            Features
+          </a>
+          <a
+            href="#about"
+            style={navLinkStyle}
+            onClick={() => setMenuOpen(false)}
+          >
+            About
+          </a>
+          <a
+            href="#contact"
+            style={navLinkStyle}
+            onClick={() => setMenuOpen(false)}
+          >
+            Contact
+          </a>
+          <Link
+            to="/dashboard"
+            style={navLinkStyle}
+            onClick={() => setMenuOpen(false)}
+          >
+            Dashboard
+          </Link>
+          <Link
+            to="/create"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              textDecoration: "none",
+              backgroundColor: "#38bdf8",
+              color: "#000",
+              padding: "0.5rem 1.2rem",
+              borderRadius: "99px",
+              fontWeight: "600",
+              display: "inline-block",
+            }}
+          >
+            Get Started
+          </Link>
+        </div>
+      </nav>
+    </>
+  );
 };
+
 
 
 // ================= FOOTER =================

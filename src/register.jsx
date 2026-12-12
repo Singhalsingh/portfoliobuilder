@@ -89,7 +89,7 @@ const Register = () => {
         setLoading(true);
         setError('');
         try {
-            const response = await fetch('http://localhost:5000/api/auth/google', {
+            const response = await fetch("https://portfolio-builder-backend-jdhz.onrender.com/api/auth/register", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

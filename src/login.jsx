@@ -6,10 +6,11 @@ import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google'; // 🚀 
 // 🌐 Dynamic API URL setup (Local me Localhost aur Production me Render ka Live URL)
 const API_BASE_URL = window.location.hostname === 'localhost' 
     ? 'http://localhost:5000' 
-    : 'https://portfolio-builder-backend-fby7.onrender.com'; // 👈 Apne live Render URL se isse replace kar sakte hain
+    : 'https://portfolio-builder-backend-jdhz.onrender.com';
 
 // 🔑 Google Client ID (Local aur Environment se detect karne ke liye)
-const GOOGLE_CLIENT_ID = "488520859051-q0jgirdek0ii4kq2s65jjin09d1qno6n.apps.googleusercontent.com"; // Aapka client ID
+const GOOGLE_CLIENT_ID = "488520859051-q0jgirdek0ii4kq2s65jjin09d1qno6n.apps.googleusercontent.com"; // 👈 Yahan '0' hona chahiye, '9' nahi!
+ // Aapka client ID
 
 const Login = () => {
     const navigate = useNavigate();

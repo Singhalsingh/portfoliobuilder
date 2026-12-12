@@ -32,6 +32,7 @@ const initialResume = {
     experience: "",
     projects: "",
     projectlink: "",
+    certfications: "",
     linkedin: "",
     github: "",
 };
@@ -87,6 +88,7 @@ function ResumeBuilder() {
                 projectlink: draft?.projectlink || "",
                 linkedin: draft?.linkedin || "",
                 github: draft?.github || "",
+                certfications: draft?.certfications || "",
             });
             setSavedMessage("✨ Portfolio details imported successfully!");
         } catch (error) {
@@ -253,6 +255,9 @@ function ResumeBuilder() {
 
                     <label htmlFor="rb-projectlink">Project Links (Optional)</label>
                     <input id="rb-projectlink" name="projectlink" value={resume.projectlink} onChange={handleChange} placeholder="e.g. https://github.com/username/project" />
+
+                    <label htmlFor="rb-certifications">Certifications (Optional)</label>
+                    <textarea id="rb-certifications" name="certfications" rows="3" value={resume.certfications} onChange={handleChange} placeholder="Certification Name - Issuing Organization&#10;Certification Name - Issuing Organization" />
 
                     <label htmlFor="rb-linkedin">LinkedIn URL</label>
                     <input id="rb-linkedin" name="linkedin" value={resume.linkedin} onChange={handleChange} placeholder="https://linkedin.com/in/username" />

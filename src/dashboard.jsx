@@ -31,7 +31,7 @@ const Dashboard = () => {
   // Dynamic Hover state for Logout Button
   const [logoutHover, setLogoutHover] = useState(false);
 
-  // ☁️ Real-time portfolio data fetched from MongoDB Atlas (Initially empty)
+  // ☁️ Real-time portfolio data fetched from MongoDB Atlas or local backup
   const [portfolios, setPortfolios] = useState([]);
 
   // 🛡️ 2. Route Guard, Session Handler, & Real-Time Data Fetch Hook
@@ -61,6 +61,28 @@ const Dashboard = () => {
 
       // 📥 FETCH REAL-TIME PORTFOLIOS FROM DATABASE
       const fetchRealTimePortfolios = async () => {
+        let loadedPortfolios = [];
+
+        // FALLBACK 1: Instantly load from localStorage if draft exists to avoid "No Portfolio" delay
+        const savedDraft = localStorage.getItem("portfolioDraft");
+        if (savedDraft) {
+          try {
+            const draft = JSON.parse(savedDraft);
+            loadedPortfolios.push({
+              id: 1,
+              title: draft.title || `${draft.name || "My"}'s Premium Portfolio`,
+              status: "Published",
+              lastUpdated: "Recently",
+              completion: draft.skills ? 95 : 60,
+            });
+          } catch (e) {
+            console.error("Local draft read error:", e);
+          }
+        }
+
+        setPortfolios(loadedPortfolios);
+
+        // SYNC 2: Sync with cloud backend in the background
         try {
           const response = await fetch(`${API_BASE_URL}/api/portfolio`, {
             method: "GET",
@@ -71,12 +93,11 @@ const Dashboard = () => {
           const data = await response.json();
 
           if (response.ok && data.success && data.portfolio) {
-            // MongoDB single portfolio ko array me wrap kiya taaki progress tiles map ho sakein
-            const completionRate = data.portfolio.skills ? 90 : 50; // Dynamic progress score calculation
+            const completionRate = data.portfolio.skills ? 95 : 60;
             setPortfolios([
               {
                 id: data.portfolio._id || 1,
-                title: data.portfolio.title || "My Live Portfolio",
+                title: data.portfolio.title || `${data.portfolio.name || "My"}'s Premium Portfolio`,
                 status: "Published",
                 lastUpdated: data.portfolio.updatedAt 
                   ? new Date(data.portfolio.updatedAt).toLocaleDateString()
@@ -84,8 +105,6 @@ const Dashboard = () => {
                 completion: completionRate,
               }
             ]);
-          } else {
-            setPortfolios([]);
           }
         } catch (error) {
           console.error("Error fetching real-time portfolios:", error);
@@ -179,6 +198,7 @@ const Dashboard = () => {
     const confirmed = window.confirm("Are you sure you want to delete this portfolio?");
     if (!confirmed) return;
 
+    localStorage.removeItem("portfolioDraft");
     setPortfolios([]);
   };
 
@@ -520,13 +540,32 @@ const Dashboard = () => {
                     />
                   </div>
 
-                  <div className="portfolio-card-actions">
+                  <div className="portfolio-card-actions" style={{ display: "flex", gap: "10px", marginTop: "1rem" }}>
+                    <Link
+                      to="/myportfolio"
+                      className="portfolio-edit-btn"
+                      style={{ 
+                        background: "linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)", 
+                        color: "#fff", 
+                        textDecoration: "none", 
+                        display: "inline-flex", 
+                        alignItems: "center", 
+                        justifyContent: "center",
+                        borderRadius: "6px",
+                        fontWeight: "bold",
+                        fontSize: "0.85rem",
+                        padding: "8px 12px"
+                      }}
+                    >
+                      View Portfolio
+                    </Link>
                     <button
                       type="button"
                       className="portfolio-edit-btn"
                       onClick={() => editPortfolio(portfolio.id)}
+                      style={{ background: "rgba(255,255,255,0.08)", color: "#fff" }}
                     >
-                      Edit Portfolio
+                      Edit Form
                     </button>
                     <button
                       type="button"

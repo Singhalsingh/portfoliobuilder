@@ -38,86 +38,146 @@ const initialResume = {
     projects: "",
     projectlink: "",
     certfications: "",
-    leadership: "", // 🚀 Added state for Leadership & Achievements
+    leadership: "",
     linkedin: "",
     github: "",
 };
 
 function ResumeBuilder() {
+    // 💡 Always starts with a completely fresh, blank resume state on page load/reload!
     const [resume, setResume] = useState(initialResume);
     const [savedMessage, setSavedMessage] = useState("");
     const [saving, setSaving] = useState(false);
     const [hasPortfolioData, setHasPortfolioData] = useState(false);
+    const [hasLocalSavedResume, setHasLocalSavedResume] = useState(false);
     const resumePaperRef = useRef(null);
 
-    // Check if portfolio draft exists for quick auto-fill option
     useEffect(() => {
-        const existingData = localStorage.getItem("portfolioDraft");
-        if (existingData) {
+        // Check if portfolio draft exists for quick auto-fill option
+        const existingPortfolio = localStorage.getItem("portfolioDraft");
+        if (existingPortfolio) {
             setHasPortfolioData(true);
+        }
+
+        // Check if there is any saved resume in localStorage to enable "Load Saved Resume" button
+        const savedLocalResume = localStorage.getItem("resumeDraft") || localStorage.getItem("resumeData");
+        if (savedLocalResume) {
+            setHasLocalSavedResume(true);
         }
     }, []);
 
-    // Import from Portfolio Draft handler
+    // 📂 Manually load previous saved resume on-demand
+    const handleLoadSavedResume = () => {
+        const savedLocalResume = localStorage.getItem("resumeDraft") || localStorage.getItem("resumeData");
+        if (savedLocalResume) {
+            try {
+                const parsed = JSON.parse(savedLocalResume);
+                if (parsed && typeof parsed === "object") {
+                    setResume((prev) => ({ ...prev, ...parsed }));
+                    setSavedMessage("📂 Previous saved resume loaded successfully!");
+                }
+            } catch (e) {
+                console.error("Failed to parse local resume:", e);
+                setSavedMessage("⚠️ Failed to load saved resume.");
+            }
+        } else {
+            setSavedMessage("⚠️ No saved resume found in browser memory.");
+        }
+    };
+
+    // ✨ Import from Portfolio Draft handler
     const handleImportFromPortfolio = () => {
         try {
             const draft = JSON.parse(localStorage.getItem("portfolioDraft") || "null");
-            setResume({
-                name: draft?.name || "",
-                title: draft?.title || "",
-                email: draft?.email || "",
-                phone: draft?.phone || "",
-                location: draft?.location || "",
-                summary: draft?.about || "",
-                skills: Array.isArray(draft?.skills) ? draft.skills.join(", ") : (draft?.skills || ""),
-                
-                // Graduation
-                gradDegree: "Bachelor of Computer Applications (BCA)",
-                gradInstitution: "Invertis University, Bareilly, UP",
-                gradScore: "CGPA: 6.15*",
-                gradDuration: "2024 – 2027",
+            const updatedResume = {
+                ...resume,
+                name: draft?.name || resume.name || "",
+                title: draft?.title || resume.title || "",
+                email: draft?.email || resume.email || "",
+                phone: draft?.phone || resume.phone || "",
+                location: draft?.location || resume.location || "",
+                summary: draft?.about || resume.summary || "",
+                skills: Array.isArray(draft?.skills)
+                    ? draft.skills.join(", ")
+                    : (draft?.skills || resume.skills || ""),
 
-                // Class XII
-                class12Degree: "Intermediate (Class XII)",
-                class12Institution: "Saraswati Vidya Mandir, Bareilly",
-                class12Score: "56.6%",
-                class12Duration: "2022 – 2023",
+                // Graduation defaults
+                gradDegree: resume.gradDegree || "Bachelor of Computer Applications (BCA)",
+                gradInstitution: resume.gradInstitution || "Invertis University, Bareilly, UP",
+                gradScore: resume.gradScore || "CGPA: 6.15*",
+                gradDuration: resume.gradDuration || "2024 – 2027",
 
-                // Class X
-                class10Degree: "",
-                class10Institution: "",
-                class10Score: "",
-                class10Duration: "",
+                // Class XII defaults
+                class12Degree: resume.class12Degree || "Intermediate (Class XII)",
+                class12Institution: resume.class12Institution || "Saraswati Vidya Mandir, Bareilly",
+                class12Score: resume.class12Score || "56.6%",
+                class12Duration: resume.class12Duration || "2022 – 2023",
 
-                experience: draft?.experience || "",
-                projects: "",
-                projectlink: draft?.projectlink || "",
-                linkedin: draft?.linkedin || "",
-                github: draft?.github || "",
-                certfications: draft?.certfications || "",
-                leadership: draft?.leadership || "", // Auto-fill fallback
-            });
-            setSavedMessage("✨ Portfolio details imported successfully!");
+                experience: draft?.experience || resume.experience || "",
+                projects: Array.isArray(draft?.projects)
+                    ? draft.projects.join("\n")
+                    : (draft?.projects || resume.projects || ""),
+
+                projectlink: draft?.projectlink || resume.projectlink || "",
+                linkedin: draft?.linkedin || resume.linkedin || "",
+                github: draft?.github || resume.github || "",
+                certfications: draft?.certfications || resume.certfications || "",
+                leadership: draft?.leadership || resume.leadership || "",
+            };
+
+            setResume(updatedResume);
+            localStorage.setItem("resumeDraft", JSON.stringify(updatedResume));
+            setSavedMessage("✨ Portfolio details imported & synced!");
         } catch (error) {
             console.error("Failed to import:", error);
         }
     };
 
+    // ✏️ Handle Input Change + Sync to LocalStorage
     const handleChange = (event) => {
         const { name, value } = event.target;
-        setResume((prev) => ({ ...prev, [name]: value }));
+        setResume((prev) => {
+            const updated = { ...prev, [name]: value };
+            localStorage.setItem("resumeDraft", JSON.stringify(updated));
+            return updated;
+        });
         setSavedMessage("");
     };
 
-    // ☁️ Save Resume Data to MongoDB Cloud Database
+    // ☁️ Save Resume Data to LocalStorage + MongoDB Cloud Database
     const saveResumeToDatabase = async (showAlert = true) => {
+        // Build combined education text so Dashboard modal can also read it easily
+        const formattedEducation = [
+            resume.gradDegree
+                ? `${resume.gradDegree} — ${resume.gradInstitution} (${resume.gradScore || ""} | ${resume.gradDuration || ""})`
+                : "",
+            resume.class12Degree
+                ? `${resume.class12Degree} — ${resume.class12Institution} (${resume.class12Score || ""} | ${resume.class12Duration || ""})`
+                : "",
+            resume.class10Degree
+                ? `${resume.class10Degree} — ${resume.class10Institution} (${resume.class10Score || ""} | ${resume.class10Duration || ""})`
+                : "",
+        ]
+            .filter(Boolean)
+            .join("\n");
+
+        const payloadToSave = {
+            ...resume,
+            education: formattedEducation,
+            certifications: resume.certfications, 
+        };
+
+        // 1. Always save in localStorage immediately so Dashboard shows it 100% of the time
+        localStorage.setItem("resumeDraft", JSON.stringify(payloadToSave));
+        setHasLocalSavedResume(true);
+
         const token = localStorage.getItem("token");
 
         if (!token) {
             if (showAlert) {
-                setSavedMessage("⚠️ Please log in to save your resume permanently to the database.");
+                setSavedMessage("✅ Saved locally! Log in to sync permanently with cloud DB.");
             }
-            return false;
+            return true;
         }
 
         try {
@@ -128,7 +188,7 @@ function ResumeBuilder() {
                     "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`,
                 },
-                body: JSON.stringify(resume),
+                body: JSON.stringify(payloadToSave),
             });
 
             const data = await response.json();
@@ -138,13 +198,13 @@ function ResumeBuilder() {
             }
 
             if (showAlert) {
-                setSavedMessage("✅ Resume saved to database successfully!");
+                setSavedMessage("✅ Resume saved to MongoDB & Dashboard successfully!");
             }
             return true;
         } catch (error) {
             console.error("Database save error:", error);
             if (showAlert) {
-                setSavedMessage("⚠️ Server unreachable. Failed to save.");
+                setSavedMessage("✅ Resume saved to Dashboard! (Cloud sync pending)");
             }
             return false;
         } finally {
@@ -218,7 +278,7 @@ function ResumeBuilder() {
     return (
         <main className="rb-page" style={{ paddingTop: '1.5rem', paddingBottom: '3rem', minHeight: '100vh', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
             
-            {/* 🎨 PRINT CSS FIX & BUTTON STYLES INJECTED DIRECTLY */}
+            {/* 🎨 PRINT CSS FIX & BUTTON STYLES */}
             <style>{`
                 @media print {
                     @page {
@@ -243,21 +303,20 @@ function ResumeBuilder() {
                     }
                 }
 
-                /* 🚀 ELITE BUTTONS SYSTEM with dynamic premium hovers */
                 .cool-action-btn {
                     display: flex !important;
                     align-items: center !important;
                     justify-content: center !important;
                     gap: 10px !important;
-                    height: 52px !important;            /* Smart height (no more fat blocky buttons) */
+                    height: 52px !important;
                     padding: 0 20px !important;
                     font-size: 0.95rem !important;
                     font-weight: 700 !important;
-                    border-radius: 12px !important;     /* Smooth professional roundness */
+                    border-radius: 12px !important;
                     border: none !important;
                     cursor: pointer !important;
                     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-                    width: 100% !important;              /* Fully responsive */
+                    width: 100% !important;
                     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
                     text-transform: none !important;
                 }
@@ -266,7 +325,6 @@ function ResumeBuilder() {
                     transform: scale(0.97) !important;
                 }
 
-                /* 💾 Save to DB Button Style & Hover */
                 .cool-save-db {
                     background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
                     color: #ffffff !important;
@@ -277,7 +335,6 @@ function ResumeBuilder() {
                     filter: brightness(1.1);
                 }
 
-                /* 📄 Save PDF Button Style & Hover */
                 .cool-save-pdf {
                     background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
                     color: #ffffff !important;
@@ -288,7 +345,6 @@ function ResumeBuilder() {
                     filter: brightness(1.1);
                 }
 
-                /* 📝 Save Word Button Style & Hover */
                 .cool-save-word {
                     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
                     color: #ffffff !important;
@@ -299,6 +355,52 @@ function ResumeBuilder() {
                     filter: brightness(1.1);
                 }
             `}</style>
+
+            {/* Top Navigation Bar */}
+            <div className="no-print" style={{ maxWidth: '1250px', width: '100%', margin: '0 auto 1rem auto', padding: '0 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxSizing: 'border-box' }}>
+                <Link
+                    to="/dashboard"
+                    style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        color: '#38bdf8',
+                        textDecoration: 'none',
+                        fontWeight: '700',
+                        fontSize: '0.95rem',
+                        background: 'rgba(56, 189, 248, 0.1)',
+                        padding: '8px 16px',
+                        borderRadius: '50px',
+                        border: '1px solid rgba(56, 189, 248, 0.3)'
+                    }}
+                >
+                    ← Back to Dashboard
+                </Link>
+                
+                {/* 📂 On-Demand Load Saved Resume Button */}
+                {hasLocalSavedResume && (
+                    <button
+                        type="button"
+                        onClick={handleLoadSavedResume}
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            color: '#a855f7',
+                            background: 'rgba(168, 85, 247, 0.1)',
+                            border: '1px solid rgba(168, 85, 247, 0.3)',
+                            padding: '8px 16px',
+                            borderRadius: '50px',
+                            fontWeight: '700',
+                            fontSize: '0.95rem',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s'
+                        }}
+                    >
+                        📂 Load Saved Resume
+                    </button>
+                )}
+            </div>
 
             {/* Header Area */}
             <header className="rb-header no-print" style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -345,16 +447,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (College)</h4>
                         
                         <label>Degree / Program Name</label>
-                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="" />
+                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="e.g. Bachelor of Computer Applications (BCA)" />
 
                         <label>Institution / University Name</label>
-                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="" />
+                        <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="e.g. Invertis University" />
 
                         <label>Score / CGPA</label>
-                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="" />
+                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="e.g. CGPA: 8.2" />
 
                         <label>Duration (Years)</label>
-                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
+                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="e.g. 2024 – 2027" />
                     </div>
 
                     {/* Class XII Details */}
@@ -362,16 +464,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class XII (Intermediate)</h4>
                         
                         <label>Degree / Stream</label>
-                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="" />
+                        <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="e.g. Intermediate (Class XII)" />
 
                         <label>School Name</label>
-                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="" />
+                        <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="School Name" />
 
                         <label>Score / Percentage</label>
-                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="" />
+                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="e.g. 78%" />
 
                         <label>Year of Completion</label>
-                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
+                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="e.g. 2023" />
                     </div>
 
                     {/* Class X Details */}
@@ -379,20 +481,23 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Class X (High School)</h4>
                         
                         <label>Degree / Certificate Name</label>
-                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="" />
+                        <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="e.g. High School (Class X)" />
 
                         <label>School Name</label>
-                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="" />
+                        <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="School Name" />
 
                         <label>Score / Percentage</label>
-                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="" />
+                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="e.g. 82%" />
 
                         <label>Year of Completion</label>
-                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="" />
+                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="e.g. 2021" />
                     </div>
 
                     <label htmlFor="rb-skills" style={{ marginTop: '15px' }}>Technical Skills</label>
                     <textarea id="rb-skills" name="skills" rows="4" value={resume.skills} onChange={handleChange} placeholder="Languages: JavaScript, Python&#10;Frontend: React, HTML, CSS" />
+
+                    <label htmlFor="rb-experience">Work Experience / Internships (Optional)</label>
+                    <textarea id="rb-experience" name="experience" rows="4" value={resume.experience} onChange={handleChange} placeholder="Company Name - Role (2025)&#10;• Developed responsive web components..." />
 
                     <label htmlFor="rb-projects">Projects (Bullets start with •)</label>
                     <textarea id="rb-projects" name="projects" rows="5" value={resume.projects} onChange={handleChange} placeholder="Project Title&#10;• Built a full-stack web application..." />
@@ -402,7 +507,7 @@ function ResumeBuilder() {
 
                     {/* Certifications Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
-                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Certifications & Achievements</h4>
+                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Certifications & Achievements</h4>
                         <label htmlFor="rb-certifications">Add Certificates (Each on a new line)</label>
                         <textarea 
                             id="rb-certifications" 
@@ -416,7 +521,7 @@ function ResumeBuilder() {
 
                     {/* Leadership & Achievements Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px', marginBottom: '10px' }}>
-                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}> Leadership & Achievements</h4>
+                        <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Leadership & Achievements</h4>
                         <label htmlFor="rb-leadership">Add Details (Each on a new line)</label>
                         <textarea 
                             id="rb-leadership" 
@@ -424,7 +529,7 @@ function ResumeBuilder() {
                             rows="4" 
                             value={resume.leadership} 
                             onChange={handleChange} 
-                            placeholder="• Head Coordinator for College Hackathon 2026&#10;• Led a team of 4 developers for graduation capstone project&#10;• Ranked top 5% in regional coding competition" 
+                            placeholder="• Head Coordinator for College Hackathon 2026&#10;• Led a team of 4 developers for graduation capstone project" 
                         />
                     </div>
 
@@ -434,43 +539,50 @@ function ResumeBuilder() {
                     <label htmlFor="rb-github">GitHub URL</label>
                     <input id="rb-github" name="github" value={resume.github} onChange={handleChange} placeholder="https://github.com/username" />
 
-                    {/* 🛠️ Fixed Action Buttons Grid with Spacing & Premium Hovers */}
+                    {/* Action Buttons Grid */}
                     <div className="rb-actions" style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '1.5rem' }}>
                         <button type="button" className="cool-action-btn cool-save-db" onClick={handleSave} disabled={saving}>
-                            {saving ? "Saving..." : " Save to DB"}
+                            {saving ? "Saving..." : "💾 Save Resume (Sync to Dashboard & DB)"}
                         </button>
                         <button type="button" className="cool-action-btn cool-save-pdf" onClick={handlePrintPDF}>
-                             Save PDF
+                            📄 Save PDF
                         </button>
                         <button type="button" className="cool-action-btn cool-save-word" onClick={handleDownloadWord}>
-                             Save Word
+                            📝 Save Word (.doc)
                         </button>
                     </div>
 
                     {savedMessage && <p className="rb-save-message" style={{ marginTop: '15px', textAlign: 'center', color: '#38bdf8', fontWeight: 'bold' }}>{savedMessage}</p>}
                 </form>
 
-                {/* Right side: Symmetrical Preview Paper + Side Quick Save Bar */}
+                {/* Right side: Symmetrical Preview Paper */}
                 <section className="rb-preview" aria-label="Resume preview" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                     
                     {/* Side Quick Download Bar (Hidden in Print) */}
-                    <div className="no-print" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '10px', background: '#1e293b', padding: '10px 15px', borderRadius: '10px', border: '1px solid #334155' }}>
+                    <div className="no-print" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '10px', background: '#1e293b', padding: '10px 15px', borderRadius: '10px', border: '1px solid #334155', flexWrap: 'wrap' }}>
                         <span style={{ color: '#94a3b8', fontSize: '0.85rem', marginRight: 'auto', fontWeight: '500' }}>
                             Live A4 Preview
                         </span>
                         <button 
                             type="button" 
+                            onClick={handleSave} 
+                            style={{ backgroundColor: '#0ea5e9', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 14px', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer' }}
+                        >
+                            💾 Save
+                        </button>
+                        <button 
+                            type="button" 
                             onClick={handlePrintPDF} 
                             style={{ backgroundColor: '#ef4444', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 14px', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer' }}
                         >
-                             Save PDF
+                            📄 Save PDF
                         </button>
                         <button 
                             type="button" 
                             onClick={handleDownloadWord} 
                             style={{ backgroundColor: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 14px', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer' }}
                         >
-                             Save Word (.doc)
+                            📝 Save Word (.doc)
                         </button>
                     </div>
 
@@ -556,7 +668,6 @@ function ResumeBuilder() {
                                             </div>
                                         </div>
                                     )}
-
                                 </div>
                             </section>
                         )}
@@ -583,7 +694,30 @@ function ResumeBuilder() {
                             </section>
                         )}
 
-                        {/* 5. Projects */}
+                        {/* 5. Work Experience */}
+                        {resume.experience && resume.experience.trim() && (
+                            <section className="resume-pdf-section">
+                                <h3 className="section-title">WORK EXPERIENCE</h3>
+                                <div className="projects-content">
+                                    {resume.experience.split('\n').map((line, idx) => {
+                                        if (line.trim().startsWith('•') || line.trim().startsWith('-')) {
+                                            return (
+                                                <li key={idx} style={{ fontSize: '11px', marginLeft: '15px', marginBottom: '2px', listStyleType: 'disc', lineHeight: '1.35', color: '#111111' }}>
+                                                    {line.replace(/^[•-]\s*/, '')}
+                                                </li>
+                                            );
+                                        }
+                                        return (
+                                            <h4 key={idx} style={{ fontSize: '11.5px', fontWeight: 'bold', marginTop: '6px', marginBottom: '2px', color: '#111111' }}>
+                                                {line}
+                                            </h4>
+                                        );
+                                    })}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* 6. Projects */}
                         {resume.projects && resume.projects.trim() && (
                             <section className="resume-pdf-section">
                                 <h3 className="section-title">PROJECTS</h3>
@@ -611,7 +745,7 @@ function ResumeBuilder() {
                             </section>
                         )}
 
-                        {/* 6. Certifications Section */}
+                        {/* 7. Certifications Section */}
                         {resume.certfications && resume.certfications.trim() && (
                             <section className="resume-pdf-section">
                                 <h3 className="section-title">CERTIFICATIONS</h3>
@@ -625,7 +759,7 @@ function ResumeBuilder() {
                             </section>
                         )}
 
-                        {/* 7. Leadership & Achievements */}
+                        {/* 8. Leadership & Achievements */}
                         {resume.leadership && resume.leadership.trim() && (
                             <section className="resume-pdf-section">
                                 <h3 className="section-title">LEADERSHIP & ACHIEVEMENTS</h3>

@@ -45,11 +45,11 @@ function MyPortfolio() {
 
   if (!portfolio) {
     return (
-      <main className="mp-page" style={{ background: "#020617", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "#f3f4f6", fontFamily: "'Inter', sans-serif" }}>
-        <section className="mp-empty" style={{ textAlign: "center", padding: "2.5rem", background: "#1e293b", borderRadius: "16px", border: "1px solid rgba(255,255,255,0.08)" }}>
-          <h1 style={{ fontSize: "2rem", fontWeight: "bold", marginBottom: "1rem", color: "#38bdf8" }}>My Portfolio</h1>
+      <main className="mp-page" style={{ background: "#06060c", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "#f3f4f6", fontFamily: "'Inter', sans-serif" }}>
+        <section className="mp-empty" style={{ textAlign: "center", padding: "2.5rem", background: "#0d0d15", borderRadius: "16px", border: "1px solid rgba(255,255,255,0.05)" }}>
+          <h1 style={{ fontSize: "2rem", fontWeight: "bold", marginBottom: "1rem", color: "#a855f7" }}>My Portfolio</h1>
           <p style={{ color: "#94a3b8", marginBottom: "1.5rem" }}>You have not created a portfolio yet.</p>
-          <Link className="mp-button" to="/templates" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "#38bdf8", color: "#0f172a", textDecoration: "none", borderRadius: "8px", fontWeight: "bold" }}>
+          <Link className="mp-button" to="/templates" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "#a855f7", color: "#fff", textDecoration: "none", borderRadius: "8px", fontWeight: "bold" }}>
             Choose a Template
           </Link>
         </section>
@@ -72,34 +72,33 @@ function MyPortfolio() {
         .filter(Boolean);
 
   return (
-    <main className="mp-page" style={{ background: "#020617", minHeight: "100vh", color: "#f3f4f6", fontFamily: "'Inter', sans-serif", paddingBottom: "5rem" }}>
+    <main className="mp-page" style={{ background: "#06060c", minHeight: "100vh", color: "#f3f4f6", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem", position: "relative", overflowX: "hidden" }}>
       
-      {/* 🎨 ELITE CUSTOM STYLESHEET INJECTED DIRECTLY */}
+      {/* 🚀 GLOWING RADIAL GRADIENT AURAS IN THE BACKGROUND */}
+      <div style={{ position: "absolute", width: "500px", height: "500px", borderRadius: "50%", background: "radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%)", top: "10%", left: "-100px", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", width: "600px", height: "600px", borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.12) 0%, rgba(0,0,0,0) 70%)", top: "50%", right: "-150px", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", width: "500px", height: "500px", borderRadius: "50%", background: "radial-gradient(circle, rgba(236,72,153,0.1) 0%, rgba(0,0,0,0) 70%)", bottom: "5%", left: "10%", zIndex: 0, pointerEvents: "none" }} />
+
       <style>{`
         @media print {
           .no-print {
             display: none !important;
           }
           body {
-            background: #020617 !important;
+            background: #06060c !important;
             color: #f3f4f6 !important;
-          }
-          .mp-section {
-            box-shadow: none !important;
-            border: none !important;
-            background: transparent !important;
           }
         }
 
-        /* Navbar Layout */
+        /* Nav Header styles */
         .mp-navbar {
           display: flex;
           justify-content: space-between;
           align-items: center;
           padding: 1.5rem 8%;
-          background: rgba(15, 23, 42, 0.85);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(6, 6, 12, 0.7);
+          backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
           position: sticky;
           top: 0;
           z-index: 100;
@@ -110,41 +109,44 @@ function MyPortfolio() {
           font-weight: 900;
           color: #fff;
           text-decoration: none;
-          background: linear-gradient(to right, #00f2fe, #4facfe);
+          background: linear-gradient(to right, #a855f7, #6366f1);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
+          letter-spacing: -0.5px;
         }
 
         .mp-nav-links a {
           color: #94a3b8;
           text-decoration: none;
-          margin-left: 1.5rem;
+          margin-left: 1.8rem;
           font-weight: 600;
           font-size: 0.95rem;
-          transition: color 0.2s;
+          transition: color 0.25s ease;
         }
 
         .mp-nav-links a:hover {
-          color: #38bdf8;
+          color: #a855f7;
         }
 
-        /* Control Bar styling */
+        /* Control Panel */
         .portfolio-control-bar {
-          max-width: 900px;
+          max-width: 1000px;
           margin: 2rem auto -2rem auto;
           display: flex;
           justify-content: space-between;
           align-items: center;
-          background: rgba(30, 41, 59, 0.6);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 14px 28px;
+          background: rgba(13, 13, 21, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          padding: 12px 24px;
           border-radius: 16px;
-          backdrop-filter: blur(8px);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+          position: relative;
+          z-index: 10;
         }
 
         .action-glowing-btn {
-          background: rgba(255, 255, 255, 0.04);
+          background: rgba(255, 255, 255, 0.03);
           border: 1px solid rgba(255, 255, 255, 0.08);
           color: #e2e8f0;
           padding: 8px 18px;
@@ -152,229 +154,275 @@ function MyPortfolio() {
           cursor: pointer;
           font-weight: 700;
           font-size: 0.85rem;
-          transition: all 0.25s ease;
+          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .action-glowing-btn:hover {
-          background: #38bdf8;
-          color: #020617;
-          border-color: #38bdf8;
+          background: #a855f7;
+          color: #ffffff;
+          border-color: #a855f7;
           transform: translateY(-2px);
-          box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+          box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
         }
 
-        /* Premium Hero section with glow */
+        /* Designer Hero Layout */
         .mp-hero {
-          max-width: 900px;
-          margin: 6rem auto 3rem auto;
-          text-align: center;
-          padding: 0 1.5rem;
+          max-width: 1000px;
+          margin: 7rem auto 5rem auto;
+          text-align: left; /* Left Aligned just like figma */
+          padding: 0 5%;
+          position: relative;
+          z-index: 5;
         }
 
-        .mp-eyebrow {
-          font-size: 0.85rem;
-          font-weight: 800;
-          letter-spacing: 2px;
-          color: #38bdf8;
-          text-transform: uppercase;
+        .hero-avatar-area {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-bottom: 2.5rem;
         }
 
-        .mp-hero h1 {
-          font-size: 4rem;
+        .hero-avatar-glowing {
+          width: 90px;
+          height: 90px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2.5rem;
           font-weight: 900;
-          margin-top: 1rem;
-          margin-bottom: 0.5rem;
-          line-height: 1.15;
+          color: white;
+          box-shadow: 0 0 35px rgba(168, 85, 247, 0.4);
         }
 
-        .mp-hero h1 span {
-          background: linear-gradient(to right, #38bdf8, #818cf8);
+        .hello-tag {
+          font-size: 1rem;
+          color: #a855f7;
+          font-family: 'Courier New', Courier, monospace;
+          font-weight: bold;
+        }
+
+        .figma-statement {
+          font-size: 4.5rem;
+          font-weight: 900;
+          letter-spacing: -2px;
+          line-height: 1.05;
+          margin-bottom: 2rem;
+          color: #ffffff;
+        }
+
+        .figma-statement span {
+          background: linear-gradient(to right, #a855f7, #6366f1);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
 
-        .mp-hero h2 {
-          font-size: 1.8rem;
-          color: #f43f5e;
-          margin-bottom: 1.5rem;
-          font-weight: 600;
-        }
-
-        .mp-hero p {
-          font-size: 1.15rem;
+        .designer-desc {
+          font-size: 1.4rem;
           color: #94a3b8;
           line-height: 1.6;
-          margin-bottom: 2rem;
+          max-width: 750px;
+          font-weight: 300;
         }
 
-        .social-hero-links {
-          display: flex;
-          justify-content: center;
-          gap: 15px;
-          margin-bottom: 2rem;
+        /* Horizontal Experience & Education Cards */
+        .premium-card-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          max-width: 1000px;
+          margin: 4rem auto;
+          padding: 0 5%;
         }
 
-        .social-hero-links a {
-          color: #94a3b8;
-          text-decoration: none;
-          font-size: 0.9rem;
-          font-weight: 700;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          padding: 8px 18px;
-          border-radius: 50px;
-          transition: all 0.2s ease;
-          background: rgba(255, 255, 255, 0.02);
+        @media (max-width: 768px) {
+          .premium-card-grid {
+            grid-template-columns: 1fr;
+          }
+          .figma-statement {
+            font-size: 2.8rem;
+          }
         }
 
-        .social-hero-links a:hover {
-          color: #38bdf8;
-          border-color: #38bdf8;
-          background: rgba(56, 189, 248, 0.05);
-        }
-
-        .mp-button {
-          display: inline-block;
-          padding: 0.85rem 2.2rem;
-          background: linear-gradient(to right, #38bdf8, #818cf8);
-          color: #020617;
-          text-decoration: none;
-          border-radius: 50px;
-          font-weight: bold;
-          box-shadow: 0 4px 20px rgba(56, 189, 248, 0.35);
+        .premium-capsule {
+          background: rgba(13, 13, 21, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          border-radius: 20px;
+          padding: 2.5rem;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
           transition: all 0.3s ease;
         }
 
-        .mp-button:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 6px 25px rgba(56, 189, 248, 0.5);
+        .premium-capsule:hover {
+          transform: translateY(-4px);
+          border-color: rgba(168, 85, 247, 0.3);
+          box-shadow: 0 15px 45px rgba(168, 85, 247, 0.15);
         }
 
-        /* Glass Cards Container Styles */
-        .mp-section {
-          max-width: 900px;
-          margin: 2.5rem auto;
-          background: rgba(30, 41, 59, 0.4);
-          backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 2.5rem;
-          border-radius: 20px;
-          box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
-        }
-
-        .mp-section h2 {
-          font-size: 1.8rem;
+        .capsule-title {
+          font-size: 1.4rem;
+          font-weight: 800;
+          color: #ffffff;
           margin-bottom: 1.5rem;
-          font-weight: bold;
-          border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-          padding-bottom: 0.6rem;
+          border-left: 3px solid #a855f7;
+          padding-left: 10px;
         }
 
-        .mp-section h2 span {
-          color: #38bdf8;
+        /* Alternating Projects Layout (Figma Splitted) */
+        .projects-section-container {
+          max-width: 1000px;
+          margin: 6rem auto;
+          padding: 0 5%;
         }
 
-        .mp-section p {
-          color: #cbd5e1;
-          line-height: 1.7;
-          font-size: 1.05rem;
+        .projects-section-container h2 {
+          font-size: 2.5rem;
+          font-weight: 900;
+          margin-bottom: 3rem;
+          letter-spacing: -1px;
         }
 
-        /* Skills Layout */
-        .mp-skills {
+        .alternating-project-row {
           display: flex;
-          flex-wrap: wrap;
-          gap: 0.75rem;
+          align-items: center;
+          gap: 3rem;
+          margin-bottom: 5rem;
         }
 
-        .mp-skills span {
-          background: rgba(56, 189, 248, 0.1);
-          color: #38bdf8;
-          border: 1px solid rgba(56, 189, 248, 0.25);
-          padding: 0.5rem 1.2rem;
-          border-radius: 50px;
-          font-size: 0.95rem;
-          font-weight: 600;
+        .alternating-project-row:nth-child(even) {
+          flex-direction: row-reverse;
         }
 
-        /* Projects Grid and Items */
-        .mp-projects {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
+        @media (max-width: 768px) {
+          .alternating-project-row, .alternating-project-row:nth-child(even) {
+            flex-direction: column;
+            gap: 1.5rem;
+          }
         }
 
-        .mp-projects article {
+        .project-details-block {
+          flex: 1;
           background: rgba(255, 255, 255, 0.02);
           border: 1px solid rgba(255, 255, 255, 0.04);
+          padding: 2.5rem;
+          border-radius: 24px;
+          backdrop-filter: blur(8px);
+          box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-mockup-frame {
+          flex: 1;
+          background: linear-gradient(135deg, #131127 0%, #0d0c1b 100%);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 24px;
           padding: 1.5rem;
-          border-radius: 12px;
-          transition: transform 0.2s;
-        }
-
-        .mp-projects article:hover {
-          transform: translateY(-2px);
-          background: rgba(255, 255, 255, 0.04);
-        }
-
-        .mp-projects h3 {
-          font-size: 1.35rem;
-          color: #818cf8;
-          margin-bottom: 0.5rem;
-          font-weight: bold;
-        }
-
-        /* Services Grid Styling */
-        .services-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-        }
-
-        .service-card {
-          background: rgba(56, 189, 248, 0.03);
-          border: 1px solid rgba(56, 189, 248, 0.08);
-          padding: 1.5rem;
-          border-radius: 12px;
-        }
-
-        .service-card h3 {
-          color: #38bdf8;
-          font-size: 1.2rem;
-          margin-bottom: 0.5rem;
-          font-weight: 700;
-        }
-
-        /* Contact Details and Links */
-        .mp-links {
+          box-shadow: 0 20px 50px rgba(168, 85, 247, 0.1);
+          min-height: 250px;
           display: flex;
-          flex-wrap: wrap;
-          gap: 1.25rem;
+          flex-direction: column;
           justify-content: center;
-          margin-top: 1.5rem;
+          align-items: center;
+          position: relative;
+          overflow: hidden;
         }
 
-        .mp-links a {
-          color: #38bdf8;
-          text-decoration: none;
-          font-weight: 700;
-          font-size: 1rem;
-          border: 1px solid rgba(56, 189, 248, 0.4);
-          padding: 0.6rem 1.8rem;
+        /* Skill badge glow styles */
+        .skill-orbit-badge {
+          background: rgba(168, 85, 247, 0.1);
+          color: #c084fc;
+          border: 1px solid rgba(168, 85, 247, 0.25);
+          padding: 0.6rem 1.4rem;
           border-radius: 50px;
-          transition: all 0.2s;
+          font-weight: 700;
+          font-size: 0.95rem;
+          transition: all 0.25s ease;
+          cursor: default;
         }
 
-        .mp-links a:hover {
-          background: #38bdf8;
-          color: #0f172a;
-          border-color: #38bdf8;
+        .skill-orbit-badge:hover {
+          background: #a855f7;
+          color: #ffffff;
+          box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+          transform: translateY(-2px);
         }
 
-        .mp-footer {
-          text-align: center;
-          margin-top: 5rem;
-          color: rgba(255, 255, 255, 0.4);
-          font-size: 0.9rem;
+        /* Services cards */
+        .services-section-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+          max-width: 1000px;
+          margin: 5rem auto;
+          padding: 0 5%;
+        }
+
+        @media (max-width: 768px) {
+          .services-section-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .premium-service-card {
+          background: rgba(168, 85, 247, 0.02);
+          border: 1px solid rgba(168, 85, 247, 0.05);
+          padding: 2.2rem;
+          border-radius: 20px;
+          transition: all 0.3s ease;
+        }
+
+        .premium-service-card:hover {
+          background: rgba(168, 85, 247, 0.04);
+          border-color: rgba(168, 85, 247, 0.2);
+          transform: translateY(-3px);
+        }
+
+        .premium-service-card h3 {
+          font-size: 1.3rem;
+          color: #c084fc;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+        }
+
+        /* Contact Details */
+        .modern-contact-section {
+          max-width: 1000px;
+          margin: 6rem auto 3rem auto;
+          padding: 0 5%;
+          text-align: left;
+        }
+
+        .modern-contact-section h2 {
+          font-size: 3rem;
+          font-weight: 900;
+          margin-bottom: 1.5rem;
+          letter-spacing: -1.5px;
+        }
+
+        .modern-contact-links {
+          display: flex;
+          gap: 1.5rem;
+          margin-top: 2rem;
+        }
+
+        .modern-contact-links a {
+          color: #94a3b8;
+          text-decoration: none;
+          font-size: 1rem;
+          font-weight: 700;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 10px 24px;
+          border-radius: 50px;
+          background: rgba(255, 255, 255, 0.02);
+          transition: all 0.25s ease;
+        }
+
+        .modern-contact-links a:hover {
+          color: #a855f7;
+          border-color: #a855f7;
+          background: rgba(168, 85, 247, 0.05);
+          box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
         }
       `}</style>
 
@@ -390,12 +438,13 @@ function MyPortfolio() {
         </div>
       </nav>
 
-      {/* 🚀 FLOATING ACTIONS CONTROL PANEL (Save PDF, Download HTML, Copy Link) */}
+      {/* 🚀 ELITE RADIAL GLOW CONTROLS HEADER BAR */}
       <div className="portfolio-control-bar no-print">
-        <span style={{ fontSize: "0.85rem", fontWeight: "700", color: "#94a3b8" }}>
-          Portfolio Controls
+        <span style={{ fontSize: "0.85rem", fontWeight: "800", color: "#94a3b8", display: "flex", alignItems: "center", gap: "6px" }}>
+          <span style={{ width: "8px", height: "8px", background: "#22c55e", borderRadius: "50%", display: "inline-block" }}></span>
+          Live Portfolio Control
         </span>
-        <div style={{ display: "flex", gap: "10px" }}>
+        <div style={{ display: "flex", gap: "12px" }}>
           <button className="action-glowing-btn" onClick={handleSavePDF}>
             📄 Save PDF
           </button>
@@ -409,58 +458,71 @@ function MyPortfolio() {
       </div>
 
       {copySuccess && (
-        <div style={{ width: "100%", maxWidth: "900px", margin: "10px auto -15px auto", padding: "10px", background: "rgba(16, 185, 129, 0.15)", border: "1px solid #10b981", color: "#10b981", borderRadius: "8px", textAlign: "center", fontSize: "0.85rem", fontWeight: "bold" }}>
+        <div style={{ width: "100%", maxWidth: "1000px", margin: "10px auto -15px auto", padding: "10px", background: "rgba(16, 185, 129, 0.15)", border: "1px solid #10b981", color: "#10b981", borderRadius: "8px", textAlign: "center", fontSize: "0.85rem", fontWeight: "bold", position: "relative", zIndex: 10 }}>
           {copySuccess}
         </div>
       )}
 
-      {/* Hero Section with name and social link pill icons */}
+      {/* 👑 PREMIUM FIGMA HERO DESIGN */}
       <section className="mp-hero">
-        <span className="mp-eyebrow">MY PROFESSIONAL PORTFOLIO</span>
-
-        <h1>
-          Hi, I'm <span>{portfolio.name || "Your Name"}</span>
-        </h1>
-
-        <h2>{portfolio.title || "Professional Title"}</h2>
-
-        <p>{portfolio.about || "Add your professional introduction."}</p>
-
-        {/* 🌐 GitHub & LinkedIn Pills directly visible in Hero Section */}
-        <div className="social-hero-links no-print">
-          {portfolio.github && (
-            <a href={portfolio.github} target="_blank" rel="noreferrer">
-              💻 GitHub Profile
-            </a>
-          )}
-
-          {portfolio.linkedin && (
-            <a href={portfolio.linkedin} target="_blank" rel="noreferrer">
-              👔 LinkedIn Profile
-            </a>
-          )}
+        <div className="hero-avatar-area">
+          <div className="hero-avatar-glowing">
+            {portfolio.name ? portfolio.name.charAt(0).toUpperCase() : "P"}
+          </div>
+          <div>
+            <span className="hello-tag">Hello! I am {portfolio.name || "User"}</span>
+          </div>
         </div>
 
+        <h1 className="figma-statement">
+          I'm a <span>{portfolio.title || "Professional Developer"}</span>.
+        </h1>
+
+        <p className="designer-desc">
+          {portfolio.about || "Enter your professional introduction to tell your story in a clean, sophisticated way."}
+        </p>
+
         {portfolio.email && (
-          <a className="mp-button no-print" href={`mailto:${portfolio.email}`}>
-            Contact Me (Direct Mail)
-          </a>
+          <div style={{ marginTop: "2.5rem" }} className="no-print">
+            <a className="mp-button" href={`mailto:${portfolio.email}`}>
+              Get in Touch (Email)
+            </a>
+          </div>
         )}
       </section>
 
-      {/* About Me Card */}
-      <section className="mp-section">
-        <h2>About <span>Me</span></h2>
-        <p>{portfolio.about || "No introduction added yet."}</p>
+      {/* 👑 HORIZONTAL EXPERIENCE & EDUCATION CAPSULES */}
+      <section className="premium-card-grid">
+        {/* Work Experience */}
+        {portfolio.experience && portfolio.experience.trim() && (
+          <div className="premium-capsule">
+            <div className="capsule-title">Work Experience</div>
+            <div style={{ whiteSpace: "pre-line", color: "#cbd5e1", lineHeight: "1.7", fontSize: "1rem" }}>
+              {portfolio.experience}
+            </div>
+          </div>
+        )}
+
+        {/* Education Details */}
+        {portfolio.education && portfolio.education.trim() && (
+          <div className="premium-capsule">
+            <div className="capsule-title">Education Details</div>
+            <div style={{ whiteSpace: "pre-line", color: "#cbd5e1", lineHeight: "1.7", fontSize: "1rem" }}>
+              {portfolio.education}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Skills Card */}
-      <section className="mp-section">
-        <h2>My <span>Skills</span></h2>
-        <div className="mp-skills">
+      {/* 👑 NEON GLOWING SKILLS SECTION */}
+      <section className="mp-section" style={{ maxWidth: "1000px", margin: "4rem auto" }}>
+        <h2 style={{ fontSize: "1.6rem", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "10px" }}>
+          Core <span>Skills</span> & Technologies
+        </h2>
+        <div className="mp-skills" style={{ marginTop: "1.5rem" }}>
           {skills.length ? (
             skills.map((skill, index) => (
-              <span key={`${skill}-${index}`}>{skill}</span>
+              <span key={`${skill}-${index}`} className="skill-orbit-badge">{skill}</span>
             ))
           ) : (
             <p style={{ color: "#94a3b8" }}>No skills added yet.</p>
@@ -468,102 +530,98 @@ function MyPortfolio() {
         </div>
       </section>
 
-      {/* 💼 WORK EXPERIENCE CARD */}
-      {portfolio.experience && portfolio.experience.trim() && (
-        <section className="mp-section">
-          <h2>Work <span>Experience</span></h2>
-          <div style={{ whiteSpace: "pre-line", color: "#cbd5e1", lineHeight: "1.7" }}>
-            {portfolio.experience}
-          </div>
-        </section>
-      )}
-
-      {/* 🎓 EDUCATION DETAILS CARD */}
-      {portfolio.education && portfolio.education.trim() && (
-        <section className="mp-section">
-          <h2>Education <span>Details</span></h2>
-          <div style={{ whiteSpace: "pre-line", color: "#cbd5e1", lineHeight: "1.7" }}>
-            {portfolio.education}
-          </div>
-        </section>
-      )}
-
-      {/* 🛠️ SERVICES OFFERED CARD ("I am providing services") */}
+      {/* 👑 SERVICES OFFERED SECTION */}
       {portfolio.givenservices && portfolio.givenservices.trim() && (
-        <section className="mp-section">
-          <h2>Services <span>Offered</span></h2>
-          <div className="services-grid">
-            {portfolio.givenservices.split("\n").map((service, index) => (
-              <div key={index} className="service-card">
-                <h3>{service.split(" - ")[0]}</h3>
-                <p style={{ color: "#cbd5e1", margin: "0" }}>
-                  {service.includes(" - ") ? service.split(" - ").slice(1).join(" - ") : service}
-                </p>
-              </div>
-            ))}
-          </div>
+        <section className="services-section-grid">
+          {portfolio.givenservices.split("\n").map((service, index) => (
+            <div key={index} className="premium-service-card">
+              <h3>✦ {service.split(" - ")[0]}</h3>
+              <p style={{ color: "#cbd5e1", margin: "0", fontSize: "0.95rem" }}>
+                {service.includes(" - ") ? service.split(" - ").slice(1).join(" - ") : "Premium services and professional implementations."}
+              </p>
+            </div>
+          ))}
         </section>
       )}
 
-      {/* Projects Card with direct View Live buttons */}
-      <section className="mp-section">
-        <h2>My <span>Projects</span></h2>
-        <div className="mp-projects">
-          {projects.length ? (
-            projects.map((project, index) => (
-              <article key={`${project}-${index}`}>
+      {/* 👑 ALTERNATING PROJECTS SECTION (Premium Figma Split view) */}
+      <section className="projects-section-container">
+        <h2>Featured Projects</h2>
+        {projects.length ? (
+          projects.map((project, index) => (
+            <div className="alternating-project-row" key={`${project}-${index}`}>
+              {/* Left/Right details box */}
+              <div className="project-details-block">
+                <span style={{ fontSize: "0.8rem", color: "#a855f7", fontWeight: "bold", letterSpacing: "1.5px", textTransform: "uppercase" }}>
+                  Project {index + 1}
+                </span>
                 <h3>{project.split(" - ")[0]}</h3>
-                <p style={{ color: "#cbd5e1", marginBottom: "1rem" }}>{project}</p>
-                {/* 🔗 Dynamic Project Link button inside each project card */}
+                <p style={{ color: "#94a3b8", fontSize: "1rem", lineHeight: "1.6", marginTop: "10px" }}>
+                  {project.includes(" - ") ? project.split(" - ").slice(1).join(" - ") : project}
+                </p>
                 {portfolio.projectlink && (
-                  <a 
-                    href={portfolio.projectlink} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    style={{ color: "#38bdf8", textDecoration: "none", fontSize: "0.85rem", fontWeight: "bold", display: "inline-flex", alignItems: "center", gap: "4px" }}
-                  >
-                    🔗 View Live Project →
-                  </a>
+                  <div style={{ marginTop: "1.5rem" }} className="no-print">
+                    <a 
+                      href={portfolio.projectlink} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      style={{ color: "#a855f7", textDecoration: "none", fontWeight: "bold", fontSize: "0.9rem", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                    >
+                      🔗 Launch Project Live →
+                    </a>
+                  </div>
                 )}
-              </article>
-            ))
-          ) : (
-            <p style={{ color: "#94a3b8" }}>No projects added yet.</p>
-          )}
-        </div>
+              </div>
+
+              {/* Symmetrical mockup placeholder frame */}
+              <div className="project-mockup-frame">
+                <div style={{ width: "20px", height: "20px", borderRadius: "50%", background: "rgba(168,85,247,0.3)", filter: "blur(6px)", position: "absolute", top: "15px", left: "20px" }}></div>
+                <div style={{ color: "#4b5563", fontSize: "2rem", fontWeight: "900", userSelect: "none" }}>
+                  {project.charAt(0).toUpperCase()}
+                </div>
+                <span style={{ fontSize: "0.8rem", color: "#4b5563", marginTop: "8px", fontWeight: "bold" }}>
+                  VISUAL PREVIEW FRAME
+                </span>
+              </div>
+            </div>
+          ))
+        ) : (
+          <p style={{ color: "#94a3b8" }}>No projects added yet.</p>
+        )}
       </section>
 
-      {/* Contact Section */}
-      <section className="mp-section mp-contact no-print" style={{ textAlign: "center" }}>
-        <h2>Let's Connect</h2>
+      {/* 👑 MODERN CONTACT & SOCIAL NETWORKS */}
+      <section className="modern-contact-section">
+        <span className="mp-eyebrow">Contact</span>
+        <h2>Let's connect.</h2>
+        <p style={{ fontSize: "1.15rem", color: "#94a3b8", maxWidth: "600px", lineHeight: "1.6" }}>
+          I am currently looking to join a cross-functional team that values improving people's lives through accessible design. Have a project in mind? Let's talk.
+        </p>
+
         {portfolio.contact && (
-          <p style={{ color: "#94a3b8", marginBottom: "1.5rem" }}>
-            {portfolio.contact}
+          <p style={{ color: "#a855f7", fontStyle: "italic", marginTop: "1rem", fontWeight: "600" }}>
+            📌 {portfolio.contact}
           </p>
         )}
 
-        <div className="mp-links">
+        <div className="modern-contact-links no-print">
           {portfolio.email && (
-            <a href={`mailto:${portfolio.email}`}>✉️ Email Me</a>
+            <a href={`mailto:${portfolio.email}`}>✉️ {portfolio.email}</a>
           )}
 
           {portfolio.github && (
-            <a href={portfolio.github} target="_blank" rel="noreferrer">
-              💻 GitHub
-            </a>
+            <a href={portfolio.github} target="_blank" rel="noreferrer">💻 GitHub</a>
           )}
 
           {portfolio.linkedin && (
-            <a href={portfolio.linkedin} target="_blank" rel="noreferrer">
-              👔 LinkedIn
-            </a>
+            <a href={portfolio.linkedin} target="_blank" rel="noreferrer">👔 LinkedIn</a>
           )}
         </div>
       </section>
 
       {/* Footer */}
       <footer className="mp-footer">
-        © {new Date().getFullYear()} {portfolio.name || "My Portfolio"} · Built with Portfolio Builder
+        © {new Date().getFullYear()} {portfolio.name || "My Portfolio"} · Designed with PortfoBuild
       </footer>
     </main>
   );

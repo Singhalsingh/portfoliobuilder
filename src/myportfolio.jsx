@@ -169,7 +169,7 @@ function MyPortfolio() {
         .mp-hero {
           max-width: 1000px;
           margin: 7rem auto 5rem auto;
-          text-align: left; /* Left Aligned just like figma */
+          text-align: left;
           padding: 0 5%;
           position: relative;
           z-index: 5;
@@ -224,6 +224,69 @@ function MyPortfolio() {
           line-height: 1.6;
           max-width: 750px;
           font-weight: 300;
+        }
+
+        /* ✅ FIXED: Glowing Get in Touch Button */
+        .mp-button {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 8px !important;
+          padding: 0.9rem 2.2rem !important;
+          background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%) !important;
+          color: #ffffff !important;
+          text-decoration: none !important;
+          border-radius: 50px !important;
+          font-weight: 800 !important;
+          font-size: 0.95rem !important;
+          letter-spacing: 0.3px !important;
+          box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4) !important;
+          border: 1px solid rgba(255, 255, 255, 0.15) !important;
+          transition: all 0.25s ease !important;
+        }
+
+        .mp-button:hover {
+          transform: translateY(-3px) !important;
+          box-shadow: 0 10px 30px rgba(168, 85, 247, 0.65) !important;
+          color: #ffffff !important;
+          text-decoration: none !important;
+          filter: brightness(1.08);
+        }
+
+        /* ✅ FIXED: Section & Skills Container Styles */
+        .mp-section {
+          max-width: 1000px;
+          margin: 4rem auto;
+          padding: 0 5%;
+          position: relative;
+          z-index: 5;
+        }
+
+        .mp-section h2 span {
+          color: #a855f7;
+        }
+
+        .mp-skills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.85rem;
+        }
+
+        .mp-eyebrow {
+          font-size: 0.85rem;
+          font-weight: 800;
+          letter-spacing: 2px;
+          color: #a855f7;
+          text-transform: uppercase;
+          display: block;
+          margin-bottom: 0.5rem;
+        }
+
+        .mp-footer {
+          text-align: center;
+          margin-top: 5rem;
+          color: rgba(255, 255, 255, 0.4);
+          font-size: 0.9rem;
         }
 
         /* Horizontal Experience & Education Cards */
@@ -402,6 +465,7 @@ function MyPortfolio() {
 
         .modern-contact-links {
           display: flex;
+          flex-wrap: wrap;
           gap: 1.5rem;
           margin-top: 2rem;
         }
@@ -484,8 +548,23 @@ function MyPortfolio() {
 
         {portfolio.email && (
           <div style={{ marginTop: "2.5rem" }} className="no-print">
-            <a className="mp-button" href={`mailto:${portfolio.email}`}>
-              Get in Touch (Email)
+            <a
+              className="mp-button"
+              href={`mailto:${portfolio.email}`}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "0.9rem 2.2rem",
+                background: "linear-gradient(135deg, #a855f7 0%, #6366f1 100%)",
+                color: "#ffffff",
+                textDecoration: "none",
+                borderRadius: "50px",
+                fontWeight: "800",
+                boxShadow: "0 6px 25px rgba(168, 85, 247, 0.4)"
+              }}
+            >
+              ✉️ Get in Touch (Email)
             </a>
           </div>
         )}

@@ -79,11 +79,11 @@ function ResumeBuilder() {
                     if (parsed.selectedTemplate) {
                         setSelectedTemplate(parsed.selectedTemplate);
                     }
-                    setSavedMessage("📂 Previous saved resume loaded successfully!");
+                    setSavedMessage(" Previous saved resume loaded successfully!");
                 }
             } catch (e) {
                 console.error("Failed to parse local resume:", e);
-                setSavedMessage("⚠️ Failed to load saved resume.");
+                setSavedMessage(" Failed to load saved resume.");
             }
         }
     };
@@ -495,16 +495,16 @@ function ResumeBuilder() {
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Graduation (College)</h4>
                         
                         <label>Degree / Program Name</label>
-                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="e.g. Bachelor of Computer Applications (BCA)" />
+                        <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="" />
 
                         <label>Institution / University Name</label>
                         <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="University / College Name" />
 
                         <label>Score / CGPA / Percentage</label>
-                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="e.g. CGPA: 8.2 or 78%" />
+                        <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="" />
 
                         <label>Duration (Years)</label>
-                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="e.g. 2024 – 2027" />
+                        <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* Class XII Details */}
@@ -518,10 +518,10 @@ function ResumeBuilder() {
                         <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="School Name" />
 
                         <label>Score / Percentage</label>
-                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="e.g. 84%" />
+                        <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="e.g. 2023" />
+                        <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     {/* Class X Details */}
@@ -535,10 +535,10 @@ function ResumeBuilder() {
                         <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="School Name" />
 
                         <label>Score / Percentage</label>
-                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="e.g. 88%" />
+                        <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="" />
 
                         <label>Year of Completion</label>
-                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="e.g. 2021" />
+                        <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="" />
                     </div>
 
                     <label htmlFor="rb-skills" style={{ marginTop: '15px' }}>
@@ -598,7 +598,7 @@ function ResumeBuilder() {
                             rows="4" 
                             value={resume.certfications} 
                             onChange={handleChange} 
-                            placeholder="• Digital Marketing Certification - Google&#10;• Financial Accounting / Excel Mastery - Coursera" 
+                            placeholder="• Digital Marketing Certification - Google&#10;•" 
                         />
                     </div>
 
@@ -625,13 +625,13 @@ function ResumeBuilder() {
                     {/* Action Buttons Grid */}
                     <div className="rb-actions" style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '1.5rem' }}>
                         <button type="button" className="cool-action-btn cool-save-db" onClick={handleSave} disabled={saving}>
-                            {saving ? "Saving..." : "💾 Save Resume (Sync to Dashboard & DB)"}
+                            {saving ? "Saving..." : " Save Resume (Sync to Dashboard & DB)"}
                         </button>
                         <button type="button" className="cool-action-btn cool-save-pdf" onClick={handlePrintPDF}>
-                            📄 Save PDF
+                             Save PDF
                         </button>
                         <button type="button" className="cool-action-btn cool-save-word" onClick={handleDownloadWord}>
-                            📝 Save Word (.doc)
+                             Save Word (.doc)
                         </button>
                     </div>
 
@@ -651,21 +651,21 @@ function ResumeBuilder() {
                                 className={`tpl-btn ${selectedTemplate === "corporate" ? "active" : ""}`}
                                 onClick={() => setSelectedTemplate("corporate")}
                             >
-                                💼 Corporate / IT
+                                 Corporate / IT
                             </button>
                             <button
                                 type="button"
                                 className={`tpl-btn ${selectedTemplate === "nonit" ? "active" : ""}`}
                                 onClick={() => setSelectedTemplate("nonit")}
                             >
-                                🎨 Non-IT / Executive
+                                 Non-IT / Executive
                             </button>
                             <button
                                 type="button"
                                 className={`tpl-btn ${selectedTemplate === "student" ? "active" : ""}`}
                                 onClick={() => setSelectedTemplate("student")}
                             >
-                                🎓 Student / Fresher
+                                 Student / Fresher
                             </button>
                         </div>
 
@@ -676,21 +676,21 @@ function ResumeBuilder() {
                                 onClick={handleSave} 
                                 style={{ backgroundColor: '#0ea5e9', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 13px', fontSize: '0.82rem', fontWeight: '700', cursor: 'pointer' }}
                             >
-                                💾 Save
+                                 Save
                             </button>
                             <button 
                                 type="button" 
                                 onClick={handlePrintPDF} 
                                 style={{ backgroundColor: '#ef4444', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 13px', fontSize: '0.82rem', fontWeight: '700', cursor: 'pointer' }}
                             >
-                                📄 PDF
+                                 PDF
                             </button>
                             <button 
                                 type="button" 
                                 onClick={handleDownloadWord} 
                                 style={{ backgroundColor: '#2563eb', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '8px 13px', fontSize: '0.82rem', fontWeight: '700', cursor: 'pointer' }}
                             >
-                                📝 Word
+                                 Word
                             </button>
                         </div>
                     </div>
@@ -919,11 +919,11 @@ function ResumeBuilder() {
                                             Contact Details
                                         </h4>
                                         <div style={{ fontSize: '10px', lineHeight: '1.6', color: '#e2e8f0', wordBreak: 'break-word' }}>
-                                            {resume.phone && <div>📞 {resume.phone}</div>}
-                                            {resume.email && <div>✉️ {resume.email}</div>}
-                                            {resume.location && <div>📍 {resume.location}</div>}
-                                            {resume.linkedin && <div>🔗 {resume.linkedin}</div>}
-                                            {resume.github && <div>🌐 {resume.github}</div>}
+                                            {resume.phone && <div> {resume.phone}</div>}
+                                            {resume.email && <div> {resume.email}</div>}
+                                            {resume.location && <div> {resume.location}</div>}
+                                            {resume.linkedin && <div> {resume.linkedin}</div>}
+                                            {resume.github && <div> {resume.github}</div>}
                                         </div>
                                     </div>
 
@@ -1012,7 +1012,7 @@ function ResumeBuilder() {
                                             </div>
                                             {resume.projectlink && (
                                                 <p style={{ fontSize: '10px', marginTop: '6px', color: '#4f46e5', fontWeight: '700' }}>
-                                                    🔗 Live Link: {resume.projectlink}
+                                                     Live Link: {resume.projectlink}
                                                 </p>
                                             )}
                                         </div>
@@ -1062,11 +1062,11 @@ function ResumeBuilder() {
                                         {resume.title || "STUDENT / FRESHER"}
                                     </p>
                                     <div style={{ fontSize: '10px', color: '#475569', display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-                                        {resume.phone && <span>📞 {resume.phone}</span>}
-                                        {resume.email && <span>✉️ {resume.email}</span>}
-                                        {resume.location && <span>📍 {resume.location}</span>}
-                                        {resume.linkedin && <span>👔 LinkedIn</span>}
-                                        {resume.github && <span>💻 GitHub</span>}
+                                        {resume.phone && <span> {resume.phone}</span>}
+                                        {resume.email && <span> {resume.email}</span>}
+                                        {resume.location && <span> {resume.location}</span>}
+                                        {resume.linkedin && <span> LinkedIn</span>}
+                                        {resume.github && <span> GitHub</span>}
                                     </div>
                                 </div>
 

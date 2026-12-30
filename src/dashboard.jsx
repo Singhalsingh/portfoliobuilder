@@ -5,9 +5,43 @@ import "./style.css";
 import "./styles/dashboard.css";
 
 // 🌐 Live Render Backend API URL
-const API_BASE_URL = window.location.hostname === 'localhost'
-    ? 'http://localhost:5000'
-    : 'https://portfolio-builder-backend-jdhz.onrender.com';
+const API_BASE_URL = window.location.hostname === "localhost"
+  ? "http://localhost:5000"
+  : "https://portfolio-builder-backend-jdhz.onrender.com";
+
+// 💼 Master Job List for Live Dashboard Matching
+const DASHBOARD_JOBS_LIST = [
+  {
+    title: "Frontend Developer",
+    skills: ["html", "css", "javascript", "react"],
+    description: "Build responsive websites and user interfaces.",
+  },
+  {
+    title: "Data Analyst",
+    skills: ["python", "excel", "sql", "power bi", "statistics"],
+    description: "Analyze data and create reports and dashboards.",
+  },
+  {
+    title: "Python Developer",
+    skills: ["python", "django", "flask", "api"],
+    description: "Develop applications and backend services using Python.",
+  },
+  {
+    title: "Full Stack Developer",
+    skills: ["html", "css", "javascript", "react", "node", "mongodb"],
+    description: "Work on frontend and backend development.",
+  },
+  {
+    title: "UI/UX Designer",
+    skills: ["figma", "design", "wireframing", "prototyping"],
+    description: "Design user-friendly digital experiences.",
+  },
+  {
+    title: "SQL Developer",
+    skills: ["sql", "database", "mysql", "postgresql"],
+    description: "Manage databases and write SQL queries.",
+  },
+];
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -34,9 +68,47 @@ const Dashboard = () => {
   // ☁️ Real-time portfolio data fetched from MongoDB Atlas or local backup
   const [portfolios, setPortfolios] = useState([]);
 
-  // 📄 NEW: Real-time Saved Resume State & Preview Modal State
+  // 📄 Real-time Saved Resume State & Preview Modal State
   const [savedResume, setSavedResume] = useState(null);
   const [showResumeModal, setShowResumeModal] = useState(false);
+
+  // 🎯 NEW: Live Matched Jobs State for Dashboard
+  const [matchedJobs, setMatchedJobs] = useState([]);
+
+  // 🧠 Helper to calculate matched jobs from user's Portfolio/Resume skills
+  const computeMatchedJobs = (skillsData) => {
+    if (!skillsData) return [];
+    const rawString = Array.isArray(skillsData)
+      ? skillsData.join(", ")
+      : String(skillsData);
+
+    const userSkills = rawString
+      .toLowerCase()
+      .split(/[,;\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (userSkills.length === 0) return [];
+
+    return DASHBOARD_JOBS_LIST.map((job) => {
+      const matchedSkills = job.skills.filter((skill) =>
+        userSkills.some(
+          (userSkill) =>
+            userSkill === skill ||
+            userSkill.includes(skill) ||
+            skill.includes(userSkill)
+        )
+      );
+
+      return {
+        ...job,
+        matchedSkills,
+        score: Math.round((matchedSkills.length / job.skills.length) * 100),
+      };
+    })
+      .filter((job) => job.score > 0)
+      .sort((a, b) => b.score - a.score);
+  };
 
   // 🛡️ 2. Route Guard, Session Handler, & Real-Time Data Fetch Hook
   useEffect(() => {
@@ -63,15 +135,18 @@ const Dashboard = () => {
         image: savedProfile?.image || "",
       });
 
+      let detectedSkills = "";
+
       // 📥 FETCH REAL-TIME PORTFOLIOS FROM DATABASE
       const fetchRealTimePortfolios = async () => {
         let loadedPortfolios = [];
 
-        // FALLBACK 1: Instantly load from localStorage if draft exists to avoid "No Portfolio" delay
+        // FALLBACK 1: Instantly load from localStorage if draft exists
         const savedDraft = localStorage.getItem("portfolioDraft");
         if (savedDraft) {
           try {
             const draft = JSON.parse(savedDraft);
+            if (draft.skills) detectedSkills = draft.skills;
             loadedPortfolios.push({
               id: 1,
               title: draft.title || `${draft.name || "My"}'s Premium Portfolio`,
@@ -91,31 +166,36 @@ const Dashboard = () => {
           const response = await fetch(`${API_BASE_URL}/api/portfolio`, {
             method: "GET",
             headers: {
-              "Authorization": `Bearer ${token}`
-            }
+              Authorization: `Bearer ${token}`,
+            },
           });
-          const data = await response.json();
 
-          if (response.ok && data.success && data.portfolio) {
-            const completionRate = data.portfolio.skills ? 95 : 60;
-            setPortfolios([
-              {
-                id: data.portfolio._id || 1,
-                title: data.portfolio.title || `${data.portfolio.name || "My"}'s Premium Portfolio`,
-                status: "Published",
-                lastUpdated: data.portfolio.updatedAt 
-                  ? new Date(data.portfolio.updatedAt).toLocaleDateString()
-                  : "Recently",
-                completion: completionRate,
-              }
-            ]);
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success && data.portfolio) {
+              if (data.portfolio.skills) detectedSkills = data.portfolio.skills;
+              const completionRate = data.portfolio.skills ? 95 : 60;
+              setPortfolios([
+                {
+                  id: data.portfolio._id || 1,
+                  title:
+                    data.portfolio.title ||
+                    `${data.portfolio.name || "My"}'s Premium Portfolio`,
+                  status: "Published",
+                  lastUpdated: data.portfolio.updatedAt
+                    ? new Date(data.portfolio.updatedAt).toLocaleDateString()
+                    : "Recently",
+                  completion: completionRate,
+                },
+              ]);
+            }
           }
         } catch (error) {
-          console.error("Error fetching real-time portfolios:", error);
+          // Silent fallback to localStorage
         }
       };
 
-      // 📄 NEW: FETCH SAVED RESUME FROM LOCALSTORAGE OR MONGODB
+      // 📄 FETCH SAVED RESUME FROM LOCALSTORAGE OR MONGODB
       const fetchSavedResume = async () => {
         // 1. Check LocalStorage first (instant load)
         const localResume =
@@ -126,8 +206,14 @@ const Dashboard = () => {
         if (localResume) {
           try {
             const parsed = JSON.parse(localResume);
-            if (parsed && (parsed.name || parsed.fullName || parsed.email || parsed.skills)) {
+            if (
+              parsed &&
+              (parsed.name || parsed.fullName || parsed.email || parsed.skills)
+            ) {
               setSavedResume(parsed);
+              if (!detectedSkills && parsed.skills) {
+                detectedSkills = parsed.skills;
+              }
             }
           } catch (e) {
             console.error("Local resume parse error:", e);
@@ -139,25 +225,30 @@ const Dashboard = () => {
           const res = await fetch(`${API_BASE_URL}/api/resume`, {
             method: "GET",
             headers: {
-              "Authorization": `Bearer ${token}`
-            }
+              Authorization: `Bearer ${token}`,
+            },
           });
           if (res.ok) {
             const data = await res.json();
-            const resumeObj = data.resume || data.data || (data.name ? data : null);
+            const resumeObj =
+              data.resume || data.data || (data.name ? data : null);
             if (resumeObj) {
               setSavedResume(resumeObj);
               localStorage.setItem("resumeDraft", JSON.stringify(resumeObj));
+              if (!detectedSkills && resumeObj.skills) {
+                detectedSkills = resumeObj.skills;
+              }
             }
           }
         } catch (err) {
-          // Silent fallback to localStorage if GET /api/resume is not registered
+          // Silent fallback to localStorage
         }
+
+        // 🎯 Compute live job matches once skills are loaded
+        setMatchedJobs(computeMatchedJobs(detectedSkills));
       };
 
-      fetchRealTimePortfolios();
-      fetchSavedResume();
-
+      fetchRealTimePortfolios().then(() => fetchSavedResume());
     } catch (e) {
       console.error("Session parse error:", e);
       navigate("/login", { replace: true });
@@ -240,7 +331,9 @@ const Dashboard = () => {
 
   // Delete portfolio
   const deletePortfolio = (id) => {
-    const confirmed = window.confirm("Are you sure you want to delete this portfolio?");
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this portfolio?"
+    );
     if (!confirmed) return;
 
     localStorage.removeItem("portfolioDraft");
@@ -254,7 +347,9 @@ const Dashboard = () => {
 
   // Delete Resume
   const deleteResume = () => {
-    const confirmed = window.confirm("Are you sure you want to delete this saved resume?");
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this saved resume?"
+    );
     if (!confirmed) return;
 
     localStorage.removeItem("resumeDraft");
@@ -281,7 +376,14 @@ const Dashboard = () => {
   // Loader render state when verifying session
   if (loading) {
     return (
-      <div style={{ color: "#fff", textAlign: "center", marginTop: "15%", fontFamily: "inherit" }}>
+      <div
+        style={{
+          color: "#fff",
+          textAlign: "center",
+          marginTop: "15%",
+          fontFamily: "inherit",
+        }}
+      >
         <h2>Verifying secure session...</h2>
       </div>
     );
@@ -291,7 +393,6 @@ const Dashboard = () => {
     <div className="dashboard-container">
       {/* 📱 Custom CSS Sheet to fix Mobile Header Toggle & Sidebar design instantly */}
       <style>{`
-        /* Hamburger menu button */
         .mobile-hamburger {
           display: none;
           background: none;
@@ -302,7 +403,6 @@ const Dashboard = () => {
           z-index: 200;
         }
 
-        /* Mobile specific media query updates */
         @media (max-width: 768px) {
           .mobile-hamburger {
             display: block !important;
@@ -344,8 +444,8 @@ const Dashboard = () => {
         </Link>
 
         {/* Hamburger Icon for Mobile */}
-        <button 
-          className="mobile-hamburger" 
+        <button
+          className="mobile-hamburger"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -353,11 +453,21 @@ const Dashboard = () => {
         </button>
 
         <nav className="nav-links">
-          <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-          <Link to="/templates" onClick={() => setMenuOpen(false)}>Templates</Link>
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            Home
+          </Link>
+          <Link to="/templates" onClick={() => setMenuOpen(false)}>
+            Templates
+          </Link>
+          <Link to="/job-matcher" onClick={() => setMenuOpen(false)}>
+            Job Matcher
+          </Link>
 
           {/* PROFILE ICON */}
-          <div className="dashboard-profile" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div
+            className="dashboard-profile"
+            style={{ display: "flex", alignItems: "center", gap: "10px" }}
+          >
             <button
               type="button"
               className="dashboard-avatar"
@@ -379,21 +489,29 @@ const Dashboard = () => {
                 background: "rgba(56, 189, 248, 0.1)",
                 cursor: "pointer",
                 padding: "0",
-                overflow: "hidden"
+                overflow: "hidden",
               }}
             >
               {profile.image ? (
-                <img src={profile.image} alt="Profile" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img
+                  src={profile.image}
+                  alt="Profile"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               ) : (
-                <span style={{ fontSize: "1rem", fontWeight: "bold", color: "#38bdf8" }}>
+                <span
+                  style={{
+                    fontSize: "1rem",
+                    fontWeight: "bold",
+                    color: "#38bdf8",
+                  }}
+                >
                   {displayName.charAt(0).toUpperCase()}
                 </span>
               )}
             </button>
 
-            <span className="dashboard-profile-name">
-              {displayName}
-            </span>
+            <span className="dashboard-profile-name">{displayName}</span>
           </div>
 
           {/* Logout Button */}
@@ -423,7 +541,9 @@ const Dashboard = () => {
               width: "auto",
               minWidth: "90px",
               height: "36px",
-              boxShadow: logoutHover ? "0 4px 15px rgba(244, 63, 94, 0.45)" : "none",
+              boxShadow: logoutHover
+                ? "0 4px 15px rgba(244, 63, 94, 0.45)"
+                : "none",
               transform: logoutHover ? "translateY(-1.5px)" : "none",
             }}
           >
@@ -452,9 +572,7 @@ const Dashboard = () => {
               {profile.image ? (
                 <img src={profile.image} alt="Your profile" />
               ) : (
-                <span>
-                  {displayName.charAt(0).toUpperCase()}
-                </span>
+                <span>{displayName.charAt(0).toUpperCase()}</span>
               )}
             </div>
 
@@ -530,8 +648,42 @@ const Dashboard = () => {
               <p>Create and preview your resume.</p>
             </Link>
 
-            <Link to="/job-matcher" className="dashboard-tool-card">
-              <div className="tool-icon">⌕</div>
+            <Link
+              to="/job-matcher"
+              className="dashboard-tool-card"
+              style={{ position: "relative" }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <div className="tool-icon">⌕</div>
+                <span
+                  style={{
+                    background:
+                      matchedJobs.length > 0
+                        ? "rgba(16, 185, 129, 0.15)"
+                        : "rgba(56, 189, 248, 0.15)",
+                    color: matchedJobs.length > 0 ? "#10b981" : "#38bdf8",
+                    border: `1px solid ${
+                      matchedJobs.length > 0
+                        ? "rgba(16, 185, 129, 0.35)"
+                        : "rgba(56, 189, 248, 0.35)"
+                    }`,
+                    fontSize: "0.72rem",
+                    fontWeight: "800",
+                    padding: "4px 10px",
+                    borderRadius: "50px",
+                  }}
+                >
+                  {matchedJobs.length > 0
+                    ? `🔥 ${matchedJobs.length} Jobs Matched`
+                    : "⚡ Check Matches"}
+                </span>
+              </div>
               <h3>Job Matcher</h3>
               <p>Find jobs that match your skills.</p>
             </Link>
@@ -556,7 +708,8 @@ const Dashboard = () => {
             <div className="dashboard-empty">
               <h3>No portfolios yet</h3>
               <p>
-                Start building your professional identity by creating your first portfolio.
+                Start building your professional identity by creating your first
+                portfolio.
               </p>
               <Link to="/create" className="hero-btn-primary">
                 Create Your First Portfolio
@@ -596,21 +749,30 @@ const Dashboard = () => {
                     />
                   </div>
 
-                  <div className="portfolio-card-actions" style={{ display: "flex", gap: "10px", marginTop: "1rem" }}>
+                  <div
+                    className="portfolio-card-actions"
+                    style={{
+                      display: "flex",
+                      gap: "10px",
+                      marginTop: "1rem",
+                      flexWrap: "wrap",
+                    }}
+                  >
                     <Link
                       to="/myportfolio"
                       className="portfolio-edit-btn"
-                      style={{ 
-                        background: "linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)", 
-                        color: "#fff", 
-                        textDecoration: "none", 
-                        display: "inline-flex", 
-                        alignItems: "center", 
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)",
+                        color: "#fff",
+                        textDecoration: "none",
+                        display: "inline-flex",
+                        alignItems: "center",
                         justifyContent: "center",
                         borderRadius: "6px",
                         fontWeight: "bold",
                         fontSize: "0.85rem",
-                        padding: "8px 12px"
+                        padding: "8px 12px",
                       }}
                     >
                       View Portfolio
@@ -619,10 +781,32 @@ const Dashboard = () => {
                       type="button"
                       className="portfolio-edit-btn"
                       onClick={() => editPortfolio(portfolio.id)}
-                      style={{ background: "rgba(255,255,255,0.08)", color: "#fff" }}
+                      style={{
+                        background: "rgba(255,255,255,0.08)",
+                        color: "#fff",
+                      }}
                     >
                       Edit Form
                     </button>
+                    <Link
+                      to="/job-matcher"
+                      className="portfolio-edit-btn"
+                      style={{
+                        background: "rgba(16, 185, 129, 0.12)",
+                        color: "#10b981",
+                        border: "1px solid rgba(16, 185, 129, 0.3)",
+                        textDecoration: "none",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "6px",
+                        fontWeight: "bold",
+                        fontSize: "0.85rem",
+                        padding: "8px 12px",
+                      }}
+                    >
+                      🎯 Match Jobs
+                    </Link>
                     <button
                       type="button"
                       className="portfolio-delete-btn"
@@ -637,8 +821,11 @@ const Dashboard = () => {
           )}
         </section>
 
-        {/* 📄 NEW SECTION: MY SAVED RESUMES */}
-        <section className="dashboard-portfolios" style={{ marginTop: "3.5rem" }}>
+        {/* 📄 SECTION: MY SAVED RESUMES */}
+        <section
+          className="dashboard-portfolios"
+          style={{ marginTop: "3.5rem" }}
+        >
           <div className="dashboard-section-heading">
             <div>
               <h2>
@@ -655,7 +842,8 @@ const Dashboard = () => {
             <div className="dashboard-empty">
               <h3>No saved resume found</h3>
               <p>
-                Build your ATS-friendly resume in Resume Builder and save it to view it anytime here.
+                Build your ATS-friendly resume in Resume Builder and save it to
+                view it anytime here.
               </p>
               <Link to="/resume-builder" className="hero-btn-primary">
                 Create Your Resume
@@ -665,11 +853,19 @@ const Dashboard = () => {
             <div className="dashboard-portfolio-grid">
               <article className="dashboard-portfolio-card">
                 <div className="portfolio-card-top">
-                  <div className="portfolio-card-icon" style={{ color: "#a855f7" }}>📄</div>
+                  <div
+                    className="portfolio-card-icon"
+                    style={{ color: "#a855f7" }}
+                  >
+                    📄
+                  </div>
                   <span className="portfolio-status published">Saved in DB</span>
                 </div>
 
-                <h3>{savedResume.name || savedResume.fullName || displayName}'s Resume</h3>
+                <h3>
+                  {savedResume.name || savedResume.fullName || displayName}'s
+                  Resume
+                </h3>
                 <p className="portfolio-updated">
                   Role: {savedResume.title || savedResume.role || "Professional"}
                 </p>
@@ -680,23 +876,35 @@ const Dashboard = () => {
                 </div>
 
                 <div className="portfolio-progress-track">
-                  <div className="portfolio-progress-fill" style={{ width: "100%" }} />
+                  <div
+                    className="portfolio-progress-fill"
+                    style={{ width: "100%" }}
+                  />
                 </div>
 
-                <div className="portfolio-card-actions" style={{ display: "flex", gap: "10px", marginTop: "1rem", flexWrap: "wrap" }}>
+                <div
+                  className="portfolio-card-actions"
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    marginTop: "1rem",
+                    flexWrap: "wrap",
+                  }}
+                >
                   <button
                     type="button"
                     className="portfolio-edit-btn"
                     onClick={() => setShowResumeModal(true)}
                     style={{
-                      background: "linear-gradient(135deg, #a855f7 0%, #6366f1 100%)",
+                      background:
+                        "linear-gradient(135deg, #a855f7 0%, #6366f1 100%)",
                       color: "#fff",
                       border: "none",
                       borderRadius: "6px",
                       fontWeight: "bold",
                       fontSize: "0.85rem",
                       padding: "8px 14px",
-                      cursor: "pointer"
+                      cursor: "pointer",
                     }}
                   >
                     👁️ View Resume
@@ -714,10 +922,30 @@ const Dashboard = () => {
                       justifyContent: "center",
                       borderRadius: "6px",
                       fontSize: "0.85rem",
-                      padding: "8px 12px"
+                      padding: "8px 12px",
                     }}
                   >
                     Edit Resume
+                  </Link>
+
+                  <Link
+                    to="/job-matcher"
+                    className="portfolio-edit-btn"
+                    style={{
+                      background: "rgba(16, 185, 129, 0.12)",
+                      color: "#10b981",
+                      border: "1px solid rgba(16, 185, 129, 0.3)",
+                      textDecoration: "none",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "6px",
+                      fontWeight: "bold",
+                      fontSize: "0.85rem",
+                      padding: "8px 12px",
+                    }}
+                  >
+                    🎯 Match Jobs
                   </Link>
 
                   <button
@@ -733,12 +961,120 @@ const Dashboard = () => {
           )}
         </section>
 
+        {/* 🎯 NEW SECTION: LIVE RECOMMENDED JOBS PREVIEW ON DASHBOARD */}
+        <section
+          className="dashboard-portfolios"
+          style={{ marginTop: "3.5rem" }}
+        >
+          <div className="dashboard-section-heading">
+            <div>
+              <h2>
+                Recommended <span>Jobs For You</span>
+              </h2>
+              <p>
+                Automatically matched based on your Portfolio & Resume skills.
+              </p>
+            </div>
+            <Link to="/job-matcher" className="hero-btn-primary">
+              Open Full Job Matcher →
+            </Link>
+          </div>
+
+          {matchedJobs.length === 0 ? (
+            <div className="dashboard-empty">
+              <h3>No skill matches detected yet</h3>
+              <p>
+                Add skills like React, Python, SQL, Excel, or Figma in your
+                Portfolio or Resume to see instant job recommendations here!
+              </p>
+              <Link to="/job-matcher" className="hero-btn-primary">
+                Try AI Job Matcher
+              </Link>
+            </div>
+          ) : (
+            <div className="dashboard-portfolio-grid">
+              {matchedJobs.slice(0, 3).map((job) => (
+                <article className="dashboard-portfolio-card" key={job.title}>
+                  <div className="portfolio-card-top">
+                    <div
+                      className="portfolio-card-icon"
+                      style={{ color: "#38bdf8" }}
+                    >
+                      💼
+                    </div>
+                    <span className="portfolio-status published">
+                      {job.score}% Match
+                    </span>
+                  </div>
+
+                  <h3>{job.title}</h3>
+                  <p className="portfolio-updated">{job.description}</p>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "6px",
+                      margin: "12px 0",
+                    }}
+                  >
+                    {job.matchedSkills.map((skill) => (
+                      <span
+                        key={skill}
+                        style={{
+                          background: "rgba(16, 185, 129, 0.12)",
+                          color: "#10b981",
+                          border: "1px solid rgba(16, 185, 129, 0.3)",
+                          padding: "3px 8px",
+                          borderRadius: "6px",
+                          fontSize: "0.75rem",
+                          fontWeight: "600",
+                          textTransform: "capitalize",
+                        }}
+                      >
+                        ✓ {skill}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div
+                    className="portfolio-card-actions"
+                    style={{ marginTop: "1rem" }}
+                  >
+                    <Link
+                      to="/job-matcher"
+                      className="portfolio-edit-btn"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)",
+                        color: "#020304",
+                        textDecoration: "none",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "6px",
+                        fontWeight: "bold",
+                        fontSize: "0.85rem",
+                        padding: "8px 14px",
+                        width: "100%",
+                      }}
+                    >
+                      View Details & Apply →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
         {/* QUALITY TIP */}
         <section className="dashboard-tip">
           <div>
             <h3>Improve Your Portfolio</h3>
             <p>
-              Keep your skills, projects, and professional details updated to make your profile more useful to recruiters.
+              Keep your skills, projects, and professional details updated to
+              make your profile more useful to recruiters.
             </p>
           </div>
           <Link to="/qualityscore" className="hero-btn-primary">
@@ -763,7 +1099,7 @@ const Dashboard = () => {
             justifyContent: "center",
             zIndex: 9999,
             padding: "1.5rem",
-            boxSizing: "border-box"
+            boxSizing: "border-box",
           }}
           onClick={() => setShowResumeModal(false)}
         >
@@ -779,25 +1115,62 @@ const Dashboard = () => {
               padding: "2.5rem",
               boxShadow: "0 25px 60px rgba(0,0,0,0.6)",
               position: "relative",
-              fontFamily: "'Inter', sans-serif"
+              fontFamily: "'Inter', sans-serif",
             }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar inside Modal */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem", borderBottom: "1px solid #e2e8f0", paddingBottom: "1rem" }}>
-              <span style={{ fontWeight: "800", color: "#6366f1", fontSize: "0.9rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "1.5rem",
+                borderBottom: "1px solid #e2e8f0",
+                paddingBottom: "1rem",
+                flexWrap: "wrap",
+                gap: "10px",
+              }}
+            >
+              <span
+                style={{
+                  fontWeight: "800",
+                  color: "#6366f1",
+                  fontSize: "0.9rem",
+                  textTransform: "uppercase",
+                  letterSpacing: "1px",
+                }}
+              >
                 📄 Saved Resume Preview
               </span>
               <div style={{ display: "flex", gap: "10px" }}>
                 <button
                   onClick={() => navigate("/resume-builder")}
-                  style={{ background: "#0ea5e9", color: "#fff", border: "none", padding: "7px 14px", borderRadius: "6px", fontWeight: "700", cursor: "pointer", fontSize: "0.85rem" }}
+                  style={{
+                    background: "#0ea5e9",
+                    color: "#fff",
+                    border: "none",
+                    padding: "7px 14px",
+                    borderRadius: "6px",
+                    fontWeight: "700",
+                    cursor: "pointer",
+                    fontSize: "0.85rem",
+                  }}
                 >
                   Open in Builder / Print PDF
                 </button>
                 <button
                   onClick={() => setShowResumeModal(false)}
-                  style={{ background: "#f43f5e", color: "#fff", border: "none", padding: "7px 12px", borderRadius: "6px", fontWeight: "700", cursor: "pointer", fontSize: "0.85rem" }}
+                  style={{
+                    background: "#f43f5e",
+                    color: "#fff",
+                    border: "none",
+                    padding: "7px 12px",
+                    borderRadius: "6px",
+                    fontWeight: "700",
+                    cursor: "pointer",
+                    fontSize: "0.85rem",
+                  }}
                 >
                   ✕ Close
                 </button>
@@ -806,64 +1179,243 @@ const Dashboard = () => {
 
             {/* Resume Sheet Content */}
             <div style={{ textAlign: "left", lineHeight: "1.6" }}>
-              <h1 style={{ fontSize: "2rem", fontWeight: "900", margin: "0 0 4px 0", color: "#0f172a" }}>
-                {savedResume.name || savedResume.fullName || displayName}
-              </h1>
-              <p style={{ fontSize: "1.1rem", fontWeight: "600", color: "#4f46e5", margin: "0 0 8px 0" }}>
-                {savedResume.title || savedResume.role || ""}
-              </p>
-              <p style={{ fontSize: "0.9rem", color: "#475569", marginBottom: "1.5rem" }}>
-                {[savedResume.email, savedResume.phone, savedResume.location, savedResume.linkedin].filter(Boolean).join(" • ")}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "16px",
+                  marginBottom: "1rem",
+                }}
+              >
+                {savedResume.profilePic && (
+                  <img
+                    src={savedResume.profilePic}
+                    alt="Profile"
+                    style={{
+                      width: "68px",
+                      height: "68px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      border: "2px solid #4f46e5",
+                    }}
+                  />
+                )}
+                <div>
+                  <h1
+                    style={{
+                      fontSize: "2rem",
+                      fontWeight: "900",
+                      margin: "0 0 4px 0",
+                      color: "#0f172a",
+                    }}
+                  >
+                    {savedResume.name || savedResume.fullName || displayName}
+                  </h1>
+                  <p
+                    style={{
+                      fontSize: "1.1rem",
+                      fontWeight: "600",
+                      color: "#4f46e5",
+                      margin: 0,
+                    }}
+                  >
+                    {savedResume.title || savedResume.role || ""}
+                  </p>
+                </div>
+              </div>
+
+              <p
+                style={{
+                  fontSize: "0.9rem",
+                  color: "#475569",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                {[
+                  savedResume.email,
+                  savedResume.phone,
+                  savedResume.location,
+                  savedResume.linkedin,
+                ]
+                  .filter(Boolean)
+                  .join(" • ")}
               </p>
 
               {savedResume.summary && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Professional Summary</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.summary}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Professional Summary
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.summary}
+                  </p>
                 </div>
               )}
 
               {savedResume.skills && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Skills</h3>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Skills
+                  </h3>
                   <p style={{ fontSize: "0.95rem", color: "#334155" }}>
-                    {Array.isArray(savedResume.skills) ? savedResume.skills.join(", ") : savedResume.skills}
+                    {Array.isArray(savedResume.skills)
+                      ? savedResume.skills.join(", ")
+                      : savedResume.skills}
                   </p>
                 </div>
               )}
 
               {savedResume.experience && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Work Experience</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.experience}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Work Experience
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.experience}
+                  </p>
                 </div>
               )}
 
               {savedResume.projects && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Projects</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.projects}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Projects
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.projects}
+                  </p>
                 </div>
               )}
 
               {savedResume.education && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Education</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.education}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Education
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.education}
+                  </p>
                 </div>
               )}
 
               {savedResume.certifications && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Certifications</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.certifications}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Certifications
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.certifications}
+                  </p>
                 </div>
               )}
 
               {savedResume.leadership && (
                 <div style={{ marginBottom: "1.25rem" }}>
-                  <h3 style={{ fontSize: "1rem", fontWeight: "800", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", paddingBottom: "4px", color: "#1e293b" }}>Leadership & Achievements</h3>
-                  <p style={{ fontSize: "0.95rem", color: "#334155", whiteSpace: "pre-line" }}>{savedResume.leadership}</p>
+                  <h3
+                    style={{
+                      fontSize: "1rem",
+                      fontWeight: "800",
+                      textTransform: "uppercase",
+                      borderBottom: "2px solid #e2e8f0",
+                      paddingBottom: "4px",
+                      color: "#1e293b",
+                    }}
+                  >
+                    Leadership & Achievements
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.95rem",
+                      color: "#334155",
+                      whiteSpace: "pre-line",
+                    }}
+                  >
+                    {savedResume.leadership}
+                  </p>
                 </div>
               )}
             </div>
@@ -874,7 +1426,8 @@ const Dashboard = () => {
       {/* FOOTER */}
       <footer className="dashboard-footer">
         <p>
-          &copy; {new Date().getFullYear()} Portfolio Builder. All rights reserved.
+          &copy; {new Date().getFullYear()} Portfolio Builder. All rights
+          reserved.
         </p>
       </footer>
     </div>

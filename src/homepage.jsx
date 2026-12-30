@@ -36,7 +36,7 @@ const PortfolioChatbot = () => {
 
     if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey') || msg.includes('namaste') || msg.includes('kaise ho')) {
       return {
-        text: 'Hello boss! 👋 Main ekdum badhiya hoon. Bataiye aaj aapका Portfolio banayein ya ATS-friendly Resume?',
+        text: 'Hello boss! 👋 Main ekdum badhiya hoon. Bataiye aaj aapka Portfolio banayein ya ATS-friendly Resume?',
         actionLink: '/create',
         actionText: '🚀 Start Building'
       };
@@ -46,15 +46,15 @@ const PortfolioChatbot = () => {
       return {
         text: 'Portfolio banana bahut aasan hai! ✨\n1. "Build My Portfolio" par click karein\n2. Apni details, skills aur projects daalein\n3. Ek click mein apna live portfolio deploy karein!',
         actionLink: '/create',
-        actionText: '🚀 Build My Portfolio'
+        actionText: ' Build My Portfolio'
       };
     }
 
     if (msg.includes('resume') || msg.includes('cv') || msg.includes('ats') || msg.includes('non-it') || msg.includes('fresher')) {
       return {
-        text: 'Hamare Resume Builder mein 3 pro templates hain:\n💼 Corporate / IT (Classic ATS)\n🎨 Non-IT / Executive (With Profile Photo!)\n🎓 Student / Fresher\n\nAap PDF aur Word (.doc) dono mein download kar sakte ho!',
+        text: 'Hamare Resume Builder mein 3 pro templates hain:\n💼 Corporate / IT (Classic ATS)\n Non-IT / Executive (With Profile Photo!)\n🎓 Student / Fresher\n\nAap PDF aur Word (.doc) dono mein download kar sakte ho!',
         actionLink: '/resume-builder',
-        actionText: '📄 Open Resume Builder'
+        actionText: ' Open Resume Builder'
       };
     }
 
@@ -62,13 +62,13 @@ const PortfolioChatbot = () => {
       return {
         text: 'Hamare paas IT, Non-IT Executives aur College Freshers ke liye modern, dark-mode aur ATS-friendly templates hain. Aap live preview ke saath ek click mein template switch kar sakte ho!',
         actionLink: '/create',
-        actionText: '🎨 Explore Templates'
+        actionText: ' Explore Templates'
       };
     }
 
     if (msg.includes('skill') || msg.includes('competenc')) {
       return {
-        text: '💡 Pro Tip:\n• IT Role: React, Node.js, Python, SQL, Git, AWS add karein.\n• Non-IT Role: Project Management, Client Relations, Financial Modeling, MS Excel, Team Leadership daalein.',
+        text: ' Pro Tip:\n• IT Role: React, Node.js, Python, SQL, Git, AWS add karein.\n• Non-IT Role: Project Management, Client Relations, Financial Modeling, MS Excel, Team Leadership daalein.',
         actionLink: null,
         actionText: null
       };
@@ -76,7 +76,7 @@ const PortfolioChatbot = () => {
 
     if (msg.includes('project')) {
       return {
-        text: 'Projects aapke portfolio ki jaan hote hain! 🔥\nApne top 2-3 projects ka Title, Bullet points mein impact, aur Live/GitHub link zaroor add karein.',
+        text: 'Projects aapke portfolio ki jaan hote hain! \nApne top 2-3 projects ka Title, Bullet points mein impact, aur Live/GitHub link zaroor add karein.',
         actionLink: '/create',
         actionText: '➕ Add Projects Now'
       };
@@ -84,7 +84,7 @@ const PortfolioChatbot = () => {
 
     if (msg.includes('free') || msg.includes('price') || msg.includes('cost') || msg.includes('charge')) {
       return {
-        text: 'Ji haan! 🎉 Portfolio Builder aur Resume download (PDF & Word) students aur professionals ke liye 100% FREE hai!',
+        text: 'Ji haan!  Portfolio Builder aur Resume download (PDF & Word) students aur professionals ke liye 100% FREE hai!',
         actionLink: '/create',
         actionText: '✨ Try For Free'
       };
@@ -94,7 +94,7 @@ const PortfolioChatbot = () => {
       return {
         text: 'Aapka saara data Dashboard aur Cloud DB mein safe rehta hai. Wahan se aap kabhi bhi apna portfolio ya resume edit kar sakte ho!',
         actionLink: '/dashboard',
-        actionText: '📊 Go to Dashboard'
+        actionText: ' Go to Dashboard'
       };
     }
 
@@ -108,14 +108,14 @@ const PortfolioChatbot = () => {
 
     if (msg.includes('thank') || msg.includes('shukriya') || msg.includes('mast') || msg.includes('cool')) {
       return {
-        text: 'Most welcome bhai! ❤️ All the best aapke career aur placements ke liye! 🚀',
+        text: 'Most welcome bhai!  All the best aapke career aur placements ke liye! ',
         actionLink: null,
         actionText: null
       };
     }
 
     return {
-      text: 'Main aapki help kar sakta hoon:\n• Portfolio Creation 🚀\n• ATS Resume (PDF/Word) 📄\n• Best Skills & Projects 💡\n• Dashboard & Templates 🎨\n\nNeeche diye gaye quick buttons par click karke dekhein!',
+      text: 'Main aapki help kar sakta hoon:\n• Portfolio Creation \n• ATS Resume (PDF/Word) \n• Best Skills & Projects \n• Dashboard & Templates \n\nNeeche diye gaye quick buttons par click karke dekhein!',
       actionLink: '/create',
       actionText: 'Explore Builder'
     };

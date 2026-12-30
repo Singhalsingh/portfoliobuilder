@@ -8,7 +8,14 @@ const KNOWN_SKILLS_POOL = [
   "python", "django", "flask", "sql", "mysql", "postgresql", "excel", "power bi",
   "tableau", "statistics", "figma", "ui/ux", "design", "wireframing", "prototyping",
   "java", "c++", "aws", "docker", "git", "typescript", "next.js", "tailwind",
-  "communication", "project management", "marketing", "finance", "sales","Python Backend Developer", "Data Analyst", "Frontend React Developer", "Full Stack Web Developer", "UI/UX Product Designer", "SQL Database Engineer","backend", "frontend", "backend", "fullstack", "devops", "cloud", "machine learning", "artificial intelligence", "ai", "deep learning", "nlp", "natural language processing", "cybersecurity", "blockchain", "mobile development", "android development", "ios development", "flutter", "react native", "kotlin", "swift", "unity", "game development", "augmented reality", "virtual reality", "vr", "ar", "data science", "big data", "hadoop", "spark", "etl", "data engineering", "data visualization", "business intelligence","digital marketing","social media manager"
+  "communication", "project management", "marketing", "finance", "sales", "Python Backend Developer", 
+  "Data Analyst", "Frontend React Developer", "Full Stack Web Developer", "UI/UX Product Designer", 
+  "SQL Database Engineer", "backend", "frontend", "backend", "fullstack", "devops", "cloud", 
+  "machine learning", "artificial intelligence", "ai", "deep learning", "nlp", "natural language processing", 
+  "cybersecurity", "blockchain", "mobile development", "android development", "ios development", "flutter", 
+  "react native", "kotlin", "swift", "unity", "game development", "augmented reality", "virtual reality", 
+  "vr", "ar", "data science", "big data", "hadoop", "spark", "etl", "data engineering", "data visualization", 
+  "business intelligence", "digital marketing", "social media manager"
 ];
 
 function JobMatcher() {
@@ -18,9 +25,10 @@ function JobMatcher() {
   const [customLocation, setCustomLocation] = useState("");
   const [results, setResults] = useState([]);
   const [searched, setSearched] = useState(false);
-  const [appliedJobs, setAppliedJobs] = useState({});
+  const [appliedJobs, setAppliedJobs] = useState({}); // Stores permanent applied job states
   const [loadingRealJobs, setLoadingRealJobs] = useState(false);
   const [isLiveSource, setIsLiveSource] = useState(false);
+  const [candidateName, setCandidateName] = useState("User");
 
   // 🛡️ Fallback Local Database (Used only if API quota is exceeded or offline)
   const localJobs = [
@@ -68,9 +76,21 @@ function JobMatcher() {
     },
   ];
 
-  // 🧠 AUTO LOAD SKILLS FROM PORTFOLIO & RESUME ON PAGE LOAD
+  // 🧠 AUTO LOAD SKILLS, NAME & APPLIED TRACKER ON PAGE LOAD
   useEffect(() => {
     try {
+      // 1. Applied status history load kijiye localStorage se
+      const savedApps = JSON.parse(localStorage.getItem("appliedJobsHistory") || "{}");
+      setAppliedJobs(savedApps);
+
+      // 2. Candidate name load kijiye sessions se
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        const parsed = JSON.parse(storedUser);
+        setCandidateName(parsed.fullName || "Professional Candidate");
+      }
+
+      // 3. Portfolio Draft se skills load kijiye
       const draft = JSON.parse(localStorage.getItem("portfolioDraft") || "null");
       let skillsArray = [];
 
@@ -82,6 +102,7 @@ function JobMatcher() {
         }
       }
 
+      // 4. Fallback to Resume draft if portfolio empty
       if (skillsArray.length === 0) {
         const resumeDraft = JSON.parse(localStorage.getItem("resumeDraft") || "null");
         if (resumeDraft && resumeDraft.skills) {
@@ -115,7 +136,7 @@ function JobMatcher() {
 
     setLoadingRealJobs(true);
 
-    // 🔑 YOUR LIVE RAPIDAPI JSEARCH KEY (Pre-configured & Active!)
+    // 🔑 ACTIVE RAPIDAPI KEY (Directly from JSearch verified playground)
     const RAPID_API_KEY = "4f3cf6e991mshadda728357fa919p1085d0jsn64fcfc59ba02";
     const useRealAPI = true;
 
@@ -149,12 +170,11 @@ function JobMatcher() {
               const rawDesc = apiJob.job_description || "";
               const combinedText = `${apiJob.job_title || ""} ${rawDesc}`.toLowerCase();
 
-              // Extract skills mentioned in the real job description
+              // Extract skills from live job description text
               const jobDetectedSkills = KNOWN_SKILLS_POOL.filter((sk) =>
                 combinedText.includes(sk)
               );
 
-              // Also check which of the user's entered skills appear in the job
               const userMatched = userSkills.filter((uSkill) =>
                 combinedText.includes(uSkill)
               );
@@ -162,7 +182,7 @@ function JobMatcher() {
               const allMatched = Array.from(new Set([...userMatched, ...jobDetectedSkills.filter(sk => userSkills.some(u => u.includes(sk) || sk.includes(u)))]));
               const finalMatched = allMatched.length > 0 ? allMatched : [userSkills[0]];
 
-              // Identify skill gaps from the job description that the user hasn't listed
+              // Calculate missing skills gaps
               const missingSkills = jobDetectedSkills
                 .filter((sk) => !userSkills.some((u) => u === sk || u.includes(sk) || sk.includes(u)))
                 .slice(0, 4);
@@ -207,7 +227,7 @@ function JobMatcher() {
       }
     }
 
-    // 🕒 Fallback to Local Smart Database if API returns empty or offline
+    // 🕒 Local Fallback
     setIsLiveSource(false);
     const filteredJobs = localJobs.filter((job) => {
       if (finalLocation === "All Locations") return true;
@@ -242,19 +262,60 @@ function JobMatcher() {
     setLoadingRealJobs(false);
   };
 
-  // 🖱️ FORM SUBMIT HANDLER
   const findJobs = (event) => {
     event.preventDefault();
     triggerAutoMatch(skills, location, experience);
   };
 
-  const handleApply = (job) => {
+  // 📝 SAVE STATE TO LOCALSTORAGE WHEN USER APPLIES
+  const markJobAsApplied = (jobId) => {
+    const today = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+    });
+    
+    const updatedHistory = {
+      ...appliedJobs,
+      [jobId]: `✓ Applied on ${today}`
+    };
+
+    setAppliedJobs(updatedHistory);
+    localStorage.setItem("appliedJobsHistory", JSON.stringify(updatedHistory));
+  };
+
+  // ✉️ DIRECT HR COLD EMAIL GENERATION ENGINE
+  const handleHREmailApply = (job) => {
+    markJobAsApplied(job.id || job.title);
+
+    const emailTo = `careers@${job.company.toLowerCase().replace(/\s+/g, "")}.com`;
+    const emailSubject = encodeURIComponent(`Application for ${job.title} - ${candidateName}`);
+    
+    // Auto-generate high-impact Cover Letter template for HR email body
+    const emailBody = encodeURIComponent(
+      `Dear Hiring Team at ${job.company},\n\n` +
+      `I am writing to express my strong interest in the ${job.title} opening at your company. ` +
+      `Based on my technical and professional profile, my skills match ${job.score}% with the requirements of this role.\n\n` +
+      `My Core Skills Include: ${skills}\n` +
+      `Matching skills verified for this role: ${job.matchedSkills.join(", ")}\n\n` +
+      `You can review my full interactive portfolio projects and my live credentials here:\n` +
+      `${window.location.origin}/dashboard\n\n` +
+      `I would love to discuss how my profile can add value to your team. Please find my resume attached in the portal.\n\n` +
+      `Warm regards,\n` +
+      `${candidateName}`
+    );
+
+    // Open native client using mailto:
+    window.location.href = `mailto:${emailTo}?subject=${emailSubject}&body=${emailBody}`;
+  };
+
+  const handleApplyWeb = (job) => {
     const key = job.id || job.title;
-    setAppliedJobs((prev) => ({ ...prev, [key]: true }));
+    markJobAsApplied(key);
+    
     if (job.redirectUrl) {
       window.open(job.redirectUrl, "_blank", "noopener,noreferrer");
     } else {
-      alert(`🎉 Applied successfully for "${job.title}" at ${job.company}!`);
+      alert(`🎉 Application for "${job.title}" at ${job.company} submitted via Portfolio Builder AI!`);
     }
   };
 
@@ -308,13 +369,13 @@ function JobMatcher() {
           className="jm-eyebrow"
           style={{ letterSpacing: "2px", color: "#38bdf8", fontSize: "12px", fontWeight: "bold" }}
         >
-          LIVE CAREER INTELLIGENCE
+          LIVE AI CAREER INTELLIGENCE
         </span>
         <h1 style={{ fontSize: "3rem", fontWeight: "900", marginTop: "8px", marginBottom: "8px" }}>
           AI Job <span style={{ color: "#38bdf8" }}>Matcher</span>
         </h1>
         <p style={{ color: "#94a3b8", fontSize: "1.05rem" }}>
-          Real-time jobs from LinkedIn, Indeed & Glassdoor matched with your skills and preferred city.
+          Real-time jobs from LinkedIn, Indeed & Glassdoor matched with your skills, preferred city & active cold mails.
         </p>
       </header>
 
@@ -578,6 +639,8 @@ function JobMatcher() {
           <div className="jm-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: "20px" }}>
             {results.map((job) => {
               const jobKey = job.id || job.title;
+              const appliedStatus = appliedJobs[jobKey];
+
               return (
                 <article
                   className="jm-card"
@@ -682,8 +745,9 @@ function JobMatcher() {
                     </p>
                   </div>
 
-                  {/* Right Side: Circular Match Meter & Apply Button */}
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "15px", minWidth: "140px" }}>
+                  {/* Right Side: Circular Match Meter & Dynamic Apply Button Panels */}
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "15px", minWidth: "160px" }}>
+                    {/* Circular Score Meter */}
                     <div style={{ position: "relative", width: "80px", height: "80px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <div style={{ textAlign: "center", zIndex: 1 }}>
                         <span style={{ fontSize: "18px", fontWeight: "900", color: job.score >= 70 ? "#10b981" : "#38bdf8" }}>
@@ -710,32 +774,59 @@ function JobMatcher() {
                       </svg>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleApply(job)}
-                      disabled={appliedJobs[jobKey] && !job.redirectUrl}
-                      style={{
-                        padding: "9px 16px",
-                        borderRadius: "8px",
-                        border: "none",
-                        background: appliedJobs[jobKey]
-                          ? "#1e293b"
-                          : "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)",
-                        color: appliedJobs[jobKey] ? "#10b981" : "#020304",
-                        fontWeight: "bold",
-                        fontSize: "12px",
-                        cursor: "pointer",
-                        transition: "all 0.2s ease",
-                        width: "100%",
-                        textAlign: "center",
-                      }}
-                    >
-                      {appliedJobs[jobKey]
-                        ? "✓ Applied"
-                        : job.redirectUrl
-                        ? "Apply on Web ↗"
-                        : "Apply Now"}
-                    </button>
+                    {/* TWO-CLICK DUAL APPLY SYSTEM (Web redirection + Direct HR cold mail) */}
+                    <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "8px" }}>
+                      
+                      {/* Web Apply Button */}
+                      <button
+                        type="button"
+                        onClick={() => handleApplyWeb(job)}
+                        disabled={Boolean(appliedStatus)}
+                        style={{
+                          padding: "9px 16px",
+                          borderRadius: "8px",
+                          border: "none",
+                          background: appliedStatus
+                            ? "#1e293b"
+                            : "linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)",
+                          color: appliedStatus ? "#10b981" : "#020304",
+                          fontWeight: "bold",
+                          fontSize: "12px",
+                          cursor: "pointer",
+                          transition: "all 0.2s ease",
+                          width: "100%",
+                          textAlign: "center",
+                        }}
+                      >
+                        {appliedStatus
+                          ? appliedStatus
+                          : job.redirectUrl
+                          ? "Apply on Web ↗"
+                          : "Apply Now"}
+                      </button>
+
+                      {/* Direct HR Cold-Mail Button */}
+                      <button
+                        type="button"
+                        onClick={() => handleHREmailApply(job)}
+                        disabled={Boolean(appliedStatus)}
+                        style={{
+                          padding: "9px 16px",
+                          borderRadius: "8px",
+                          border: appliedStatus ? "1px solid #1e293b" : "1px solid #38bdf8",
+                          background: "transparent",
+                          color: appliedStatus ? "#64748b" : "#38bdf8",
+                          fontWeight: "bold",
+                          fontSize: "12px",
+                          cursor: "pointer",
+                          transition: "all 0.2s ease",
+                          width: "100%",
+                          textAlign: "center",
+                        }}
+                      >
+                        ✉️ Direct HR Email
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

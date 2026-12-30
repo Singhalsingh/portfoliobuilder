@@ -8,7 +8,7 @@ const KNOWN_SKILLS_POOL = [
   "python", "django", "flask", "sql", "mysql", "postgresql", "excel", "power bi",
   "tableau", "statistics", "figma", "ui/ux", "design", "wireframing", "prototyping",
   "java", "c++", "aws", "docker", "git", "typescript", "next.js", "tailwind",
-  "communication", "project management", "marketing", "finance", "sales"
+  "communication", "project management", "marketing", "finance", "sales","Python Backend Developer", "Data Analyst", "Frontend React Developer", "Full Stack Web Developer", "UI/UX Product Designer", "SQL Database Engineer","backend", "frontend", "backend", "fullstack", "devops", "cloud", "machine learning", "artificial intelligence", "ai", "deep learning", "nlp", "natural language processing", "cybersecurity", "blockchain", "mobile development", "android development", "ios development", "flutter", "react native", "kotlin", "swift", "unity", "game development", "augmented reality", "virtual reality", "vr", "ar", "data science", "big data", "hadoop", "spark", "etl", "data engineering", "data visualization", "business intelligence","digital marketing","social media manager"
 ];
 
 function JobMatcher() {

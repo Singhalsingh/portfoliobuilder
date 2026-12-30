@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+
 import './styles/resumebuilder.css';
+
 import { Link } from 'react-router-dom';
 
 // 🌐 Live Render Backend API URL
@@ -15,25 +17,22 @@ const initialResume = {
     location: "",
     summary: "",
     skills: "",
-
+    profilePic: "", // 📸 Profile Picture State Added!
     // 🎓 Graduation
     gradDegree: "",
     gradInstitution: "",
     gradScore: "",
     gradDuration: "",
-
     // 🏫 Class XII
     class12Degree: "",
     class12Institution: "",
     class12Score: "",
     class12Duration: "",
-
     // 🎒 Class X
     class10Degree: "",
     class10Institution: "",
     class10Score: "",
     class10Duration: "",
-
     experience: "",
     projects: "",
     projectlink: "",
@@ -61,7 +60,6 @@ function ResumeBuilder() {
         if (existingPortfolio) {
             setHasPortfolioData(true);
         }
-
         const savedLocalResume = localStorage.getItem("resumeDraft") || localStorage.getItem("resumeData");
         if (savedLocalResume) {
             setHasLocalSavedResume(true);
@@ -103,29 +101,25 @@ function ResumeBuilder() {
                 skills: Array.isArray(draft?.skills)
                     ? draft.skills.join(", ")
                     : (draft?.skills || resume.skills || ""),
-
+                profilePic: resume.profilePic || "",
                 gradDegree: resume.gradDegree || "Bachelor's Degree",
                 gradInstitution: resume.gradInstitution || "",
                 gradScore: resume.gradScore || "",
                 gradDuration: resume.gradDuration || "",
-
                 class12Degree: resume.class12Degree || "Intermediate (Class XII)",
                 class12Institution: resume.class12Institution || "",
                 class12Score: resume.class12Score || "",
                 class12Duration: resume.class12Duration || "",
-
                 experience: draft?.experience || resume.experience || "",
                 projects: Array.isArray(draft?.projects)
                     ? draft.projects.join("\n")
                     : (draft?.projects || resume.projects || ""),
-
                 projectlink: draft?.projectlink || resume.projectlink || "",
                 linkedin: draft?.linkedin || resume.linkedin || "",
                 github: draft?.github || resume.github || "",
                 certfications: draft?.certfications || resume.certfications || "",
                 leadership: draft?.leadership || resume.leadership || "",
             };
-
             setResume(updatedResume);
             localStorage.setItem("resumeDraft", JSON.stringify({ ...updatedResume, selectedTemplate }));
             setSavedMessage("✨ Portfolio details imported & synced!");
@@ -143,6 +137,22 @@ function ResumeBuilder() {
             return updated;
         });
         setSavedMessage("");
+    };
+
+    // 📸 Handle Profile Pic Upload (Convert to Base64)
+    const handleProfilePicChange = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setResume((prev) => {
+                    const updated = { ...prev, profilePic: reader.result };
+                    localStorage.setItem("resumeDraft", JSON.stringify({ ...updated, selectedTemplate }));
+                    return updated;
+                });
+            };
+            reader.readAsDataURL(file);
+        }
     };
 
     const saveResumeToDatabase = async (showAlert = true) => {
@@ -171,7 +181,6 @@ function ResumeBuilder() {
         setHasLocalSavedResume(true);
 
         const token = localStorage.getItem("token");
-
         if (!token) {
             if (showAlert) {
                 setSavedMessage("✅ Saved locally! Log in to sync permanently with cloud DB.");
@@ -189,13 +198,10 @@ function ResumeBuilder() {
                 },
                 body: JSON.stringify(payloadToSave),
             });
-
             const data = await response.json();
-
             if (!response.ok) {
                 throw new Error(data.message || "Failed to save resume");
             }
-
             if (showAlert) {
                 setSavedMessage("✅ Resume saved to MongoDB & Dashboard successfully!");
             }
@@ -226,7 +232,6 @@ function ResumeBuilder() {
     const handleDownloadWord = async () => {
         await saveResumeToDatabase(false);
         if (!resumePaperRef.current) return;
-
         const contentHtml = resumePaperRef.current.innerHTML;
         const wordStyles = `
             <style>
@@ -258,7 +263,6 @@ function ResumeBuilder() {
         const blob = new Blob(['\ufeff', fullHtml], {
             type: 'application/msword'
         });
-
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         const fileName = resume.name ? `${resume.name.trim().replace(/\s+/g, '_')}_Resume.doc` : 'Resume.doc';
@@ -305,7 +309,6 @@ function ResumeBuilder() {
                         max-width: 100% !important;
                     }
                 }
-
                 .cool-action-btn {
                     display: flex !important;
                     align-items: center !important;
@@ -323,11 +326,9 @@ function ResumeBuilder() {
                     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
                     text-transform: none !important;
                 }
-
                 .cool-action-btn:active {
                     transform: scale(0.97) !important;
                 }
-
                 .cool-save-db {
                     background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
                     color: #ffffff !important;
@@ -337,7 +338,6 @@ function ResumeBuilder() {
                     box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4) !important;
                     filter: brightness(1.1);
                 }
-
                 .cool-save-pdf {
                     background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
                     color: #ffffff !important;
@@ -347,7 +347,6 @@ function ResumeBuilder() {
                     box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4) !important;
                     filter: brightness(1.1);
                 }
-
                 .cool-save-word {
                     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
                     color: #ffffff !important;
@@ -357,7 +356,6 @@ function ResumeBuilder() {
                     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
                     filter: brightness(1.1);
                 }
-
                 /* 🎨 Template Switcher Bar styles */
                 .template-switcher-bar {
                     display: flex;
@@ -368,7 +366,6 @@ function ResumeBuilder() {
                     border: 1px solid #334155;
                     flex-wrap: wrap;
                 }
-
                 .tpl-btn {
                     padding: 7px 13px;
                     border-radius: 7px;
@@ -380,12 +377,10 @@ function ResumeBuilder() {
                     color: #94a3b8;
                     background: transparent;
                 }
-
                 .tpl-btn:hover {
                     color: #ffffff;
                     background: rgba(255, 255, 255, 0.06);
                 }
-
                 .tpl-btn.active {
                     background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
                     color: #ffffff;
@@ -460,9 +455,32 @@ function ResumeBuilder() {
                 <form className="rb-form no-print" onSubmit={(e) => e.preventDefault()}>
                     <h2>Your Information</h2>
 
+                    {/* 📸 Profile Picture Upload Field */}
+                    <div style={{ marginBottom: '15px', border: '1px dashed #334155', padding: '12px', borderRadius: '10px', background: '#0f172a' }}>
+                        <label htmlFor="rb-profilePic" style={{ display: 'block', color: '#38bdf8', fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '6px' }}>
+                            Profile Picture (Recommended for Non-IT Executive)
+                        </label>
+                        <input 
+                            id="rb-profilePic" 
+                            type="file" 
+                            accept="image/*" 
+                            onChange={handleProfilePicChange} 
+                            style={{ display: 'block', width: '100%', color: '#94a3b8', fontSize: '0.85rem' }}
+                        />
+                        {resume.profilePic && (
+                            <button 
+                                type="button" 
+                                onClick={() => setResume(prev => ({ ...prev, profilePic: "" }))} 
+                                style={{ marginTop: '8px', background: '#ef4444', color: '#ffffff', border: 'none', borderRadius: '6px', padding: '5px 10px', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer' }}
+                            >
+                                Remove Photo
+                            </button>
+                        )}
+                    </div>
+
                     <label htmlFor="rb-name">Full Name</label>
                     <input id="rb-name" name="name" value={resume.name} onChange={handleChange} placeholder="Enter your full name" />
-
+                    
                     <label htmlFor="rb-title">Professional Title / Role</label>
                     <input
                         id="rb-title"
@@ -477,16 +495,16 @@ function ResumeBuilder() {
                                 : "e.g. Full Stack Developer / Data Analyst"
                         }
                     />
-
+                    
                     <label htmlFor="rb-email">Email</label>
                     <input id="rb-email" name="email" value={resume.email} onChange={handleChange} placeholder="you@example.com" />
-
+                    
                     <label htmlFor="rb-phone">Phone</label>
                     <input id="rb-phone" name="phone" value={resume.phone} onChange={handleChange} placeholder="e.g. +91 9000000000" />
-
+                    
                     <label htmlFor="rb-location">Location</label>
                     <input id="rb-location" name="location" value={resume.location} onChange={handleChange} placeholder="City, State" />
-
+                    
                     <label htmlFor="rb-summary">Objective / Summary</label>
                     <textarea id="rb-summary" name="summary" rows="4" value={resume.summary} onChange={handleChange} placeholder="Write a strong career objective..." />
 
@@ -496,13 +514,10 @@ function ResumeBuilder() {
                         
                         <label>Degree / Program Name</label>
                         <input name="gradDegree" value={resume.gradDegree} onChange={handleChange} placeholder="" />
-
                         <label>Institution / University Name</label>
                         <input name="gradInstitution" value={resume.gradInstitution} onChange={handleChange} placeholder="University / College Name" />
-
                         <label>Score / CGPA / Percentage</label>
                         <input name="gradScore" value={resume.gradScore} onChange={handleChange} placeholder="" />
-
                         <label>Duration (Years)</label>
                         <input name="gradDuration" value={resume.gradDuration} onChange={handleChange} placeholder="" />
                     </div>
@@ -513,13 +528,10 @@ function ResumeBuilder() {
                         
                         <label>Degree / Stream</label>
                         <input name="class12Degree" value={resume.class12Degree} onChange={handleChange} placeholder="e.g. Intermediate (Class XII - Commerce / Science / Arts)" />
-
                         <label>School Name</label>
                         <input name="class12Institution" value={resume.class12Institution} onChange={handleChange} placeholder="School Name" />
-
                         <label>Score / Percentage</label>
                         <input name="class12Score" value={resume.class12Score} onChange={handleChange} placeholder="" />
-
                         <label>Year of Completion</label>
                         <input name="class12Duration" value={resume.class12Duration} onChange={handleChange} placeholder="" />
                     </div>
@@ -530,13 +542,10 @@ function ResumeBuilder() {
                         
                         <label>Degree / Certificate Name</label>
                         <input name="class10Degree" value={resume.class10Degree} onChange={handleChange} placeholder="e.g. High School (Class X)" />
-
                         <label>School Name</label>
                         <input name="class10Institution" value={resume.class10Institution} onChange={handleChange} placeholder="School Name" />
-
                         <label>Score / Percentage</label>
                         <input name="class10Score" value={resume.class10Score} onChange={handleChange} placeholder="" />
-
                         <label>Year of Completion</label>
                         <input name="class10Duration" value={resume.class10Duration} onChange={handleChange} placeholder="" />
                     </div>
@@ -586,8 +595,7 @@ function ResumeBuilder() {
                     />
 
                     <label htmlFor="rb-projectlink">Portfolio / Project / Reference Link (Optional)</label>
-                    <input id="rb-projectlink" name="projectlink" value={resume.projectlink} onChange={handleChange} placeholder="e.g. https://portfoliobuilder-ten.vercel.app" />
-
+                    <input id="rb-projectlink" name="projectlink" value={resume.projectlink} onChange={handleChange} placeholder="e.g. https://yourportfolio.com" />
                     {/* Certifications Box */}
                     <div className="education-form-section" style={{ border: '1px solid #334155', padding: '15px', borderRadius: '10px', marginTop: '15px' }}>
                         <h4 style={{ color: '#38bdf8', fontSize: '0.95rem', marginBottom: '8px', textTransform: 'uppercase' }}>Certifications & Courses</h4>
@@ -668,7 +676,6 @@ function ResumeBuilder() {
                                  Student / Fresher
                             </button>
                         </div>
-
                         {/* Quick Save Buttons */}
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                             <button 
@@ -730,7 +737,6 @@ function ResumeBuilder() {
                                         ].filter(Boolean).join("  |  ")}
                                     </p>
                                 </div>
-
                                 {/* 2. Objective */}
                                 {resume.summary && resume.summary.trim() && (
                                     <section className="resume-pdf-section">
@@ -740,7 +746,6 @@ function ResumeBuilder() {
                                         </p>
                                     </section>
                                 )}
-
                                 {/* 3. Education */}
                                 {((resume.gradDegree && resume.gradDegree.trim()) || 
                                   (resume.class12Degree && resume.class12Degree.trim()) || 
@@ -760,7 +765,6 @@ function ResumeBuilder() {
                                                     </div>
                                                 </div>
                                             )}
-
                                             {resume.class12Degree && resume.class12Degree.trim() && (
                                                 <div className="edu-row" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: '4px', alignItems: 'flex-start' }}>
                                                     <div className="edu-left" style={{ textAlign: 'left', flex: '1' }}>
@@ -773,7 +777,6 @@ function ResumeBuilder() {
                                                     </div>
                                                 </div>
                                             )}
-
                                             {resume.class10Degree && resume.class10Degree.trim() && (
                                                 <div className="edu-row" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginTop: '4px', alignItems: 'flex-start' }}>
                                                     <div className="edu-left" style={{ textAlign: 'left', flex: '1' }}>
@@ -789,7 +792,6 @@ function ResumeBuilder() {
                                         </div>
                                     </section>
                                 )}
-
                                 {/* 4. Technical Skills */}
                                 {resume.skills && resume.skills.trim() && (
                                     <section className="resume-pdf-section">
@@ -811,7 +813,6 @@ function ResumeBuilder() {
                                         </div>
                                     </section>
                                 )}
-
                                 {/* 5. Work Experience */}
                                 {resume.experience && resume.experience.trim() && (
                                     <section className="resume-pdf-section">
@@ -821,7 +822,7 @@ function ResumeBuilder() {
                                                 if (line.trim().startsWith('•') || line.trim().startsWith('-')) {
                                                     return (
                                                         <li key={idx} style={{ fontSize: '11px', marginLeft: '15px', marginBottom: '2px', listStyleType: 'disc', lineHeight: '1.35', color: '#111111' }}>
-                                                            {line.replace(/^[•-]\s*/, '')}
+                                                            {line.replace(/^[•-]\s\*/, '')}
                                                         </li>
                                                     );
                                                 }
@@ -834,7 +835,6 @@ function ResumeBuilder() {
                                         </div>
                                     </section>
                                 )}
-
                                 {/* 6. Projects */}
                                 {resume.projects && resume.projects.trim() && (
                                     <section className="resume-pdf-section">
@@ -844,7 +844,7 @@ function ResumeBuilder() {
                                                 if (line.trim().startsWith('•') || line.trim().startsWith('-')) {
                                                     return (
                                                         <li key={idx} className="project-bullet" style={{ fontSize: '11px', marginLeft: '15px', marginBottom: '2px', listStyleType: 'disc', lineHeight: '1.35', color: '#111111' }}>
-                                                            {line.replace(/^[•-]\s*/, '')}
+                                                            {line.replace(/^[•-]\s\*/, '')}
                                                         </li>
                                                     );
                                                 }
@@ -862,7 +862,6 @@ function ResumeBuilder() {
                                         </div>
                                     </section>
                                 )}
-
                                 {/* 7. Certifications */}
                                 {resume.certfications && resume.certfications.trim() && (
                                     <section className="resume-pdf-section">
@@ -870,13 +869,12 @@ function ResumeBuilder() {
                                         <ul style={{ margin: '0', paddingLeft: '16px', color: '#111111' }}>
                                             {resume.certfications.split('\n').filter(line => line.trim() !== '').map((certLine, idx) => (
                                                 <li key={idx} style={{ fontSize: '11px', marginBottom: '3px', lineHeight: '1.35', color: '#111111' }}>
-                                                    {certLine.replace(/^[•-]\s*/, '')}
+                                                    {certLine.replace(/^[•-]\s\*/, '')}
                                                 </li>
                                             ))}
                                         </ul>
                                     </section>
                                 )}
-
                                 {/* 8. Leadership */}
                                 {resume.leadership && resume.leadership.trim() && (
                                     <section className="resume-pdf-section">
@@ -884,7 +882,7 @@ function ResumeBuilder() {
                                         <ul style={{ margin: '0', paddingLeft: '16px', color: '#111111' }}>
                                             {resume.leadership.split('\n').filter(line => line.trim() !== '').map((leadLine, idx) => (
                                                 <li key={idx} style={{ fontSize: '11px', marginBottom: '3px', lineHeight: '1.35', color: '#111111' }}>
-                                                    {leadLine.replace(/^[•-]\s*/, '')}
+                                                    {leadLine.replace(/^[•-]\s\*/, '')}
                                                 </li>
                                             ))}
                                         </ul>
@@ -901,9 +899,14 @@ function ResumeBuilder() {
                                 
                                 {/* LEFT SIDEBAR (Dark Slate / Navy Executive Column) */}
                                 <div style={{ width: '34%', background: '#1e293b', color: '#f8fafc', padding: '28px 20px', boxSizing: 'border-box' }}>
-                                    {/* Avatar Initials Circle */}
-                                    <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#38bdf8', color: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', fontWeight: '900', marginBottom: '14px' }}>
-                                        {resume.name ? resume.name.charAt(0).toUpperCase() : "N"}
+                                    
+                                    {/* 📸 Profile Picture Circle (Shows uploaded pic OR Initials if empty) */}
+                                    <div style={{ width: '70px', height: '70px', borderRadius: '50%', overflow: 'hidden', background: '#38bdf8', color: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', fontWeight: '900', marginBottom: '14px', border: '2px solid #38bdf8' }}>
+                                        {resume.profilePic ? (
+                                            <img src={resume.profilePic} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        ) : (
+                                            resume.name ? resume.name.charAt(0).toUpperCase() : "N"
+                                        )}
                                     </div>
 
                                     <h1 style={{ fontSize: '20px', fontWeight: '800', margin: '0 0 4px 0', color: '#ffffff', lineHeight: '1.2', textTransform: 'uppercase' }}>
@@ -926,7 +929,6 @@ function ResumeBuilder() {
                                             {resume.github && <div> {resume.github}</div>}
                                         </div>
                                     </div>
-
                                     {/* Core Competencies / Skills */}
                                     {parsedSkillsList.length > 0 && (
                                         <div style={{ marginBottom: '22px' }}>
@@ -942,7 +944,6 @@ function ResumeBuilder() {
                                             </div>
                                         </div>
                                     )}
-
                                     {/* Education in Sidebar */}
                                     {((resume.gradDegree && resume.gradDegree.trim()) ||
                                       (resume.class12Degree && resume.class12Degree.trim()) ||
@@ -974,7 +975,6 @@ function ResumeBuilder() {
                                         </div>
                                     )}
                                 </div>
-
                                 {/* RIGHT MAIN COLUMN */}
                                 <div style={{ width: '66%', padding: '28px 24px', boxSizing: 'border-box', background: '#ffffff' }}>
                                     {/* Executive Summary */}
@@ -988,7 +988,6 @@ function ResumeBuilder() {
                                             </p>
                                         </div>
                                     )}
-
                                     {/* Professional Experience */}
                                     {resume.experience && resume.experience.trim() && (
                                         <div style={{ marginBottom: '18px' }}>
@@ -1000,7 +999,6 @@ function ResumeBuilder() {
                                             </div>
                                         </div>
                                     )}
-
                                     {/* Projects & Campaigns */}
                                     {resume.projects && resume.projects.trim() && (
                                         <div style={{ marginBottom: '18px' }}>
@@ -1017,7 +1015,6 @@ function ResumeBuilder() {
                                             )}
                                         </div>
                                     )}
-
                                     {/* Certifications & Extra leadership details */}
                                     {resume.certfications && resume.certfications.trim() && (
                                         <div style={{ marginBottom: '18px' }}>
@@ -1026,12 +1023,11 @@ function ResumeBuilder() {
                                             </h3>
                                             <ul style={{ margin: '0', paddingLeft: '16px', fontSize: '10.5px', color: '#334155' }}>
                                                 {resume.certfications.split('\n').map((line, idx) => (
-                                                    <li key={idx} style={{ marginBottom: '3px' }}>{line.replace(/^[•-]\s*/, '')}</li>
+                                                    <li key={idx} style={{ marginBottom: '3px' }}>{line.replace(/^[•-]\s\*/, '')}</li>
                                                 ))}
                                             </ul>
                                         </div>
                                     )}
-
                                     {resume.leadership && resume.leadership.trim() && (
                                         <div>
                                             <h3 style={{ fontSize: '12px', fontWeight: '800', textTransform: 'uppercase', color: '#0f172a', borderBottom: '2px solid #0ea5e9', paddingBottom: '4px', margin: '0 0 8px 0', letterSpacing: '0.8px' }}>
@@ -1039,7 +1035,7 @@ function ResumeBuilder() {
                                             </h3>
                                             <ul style={{ margin: '0', paddingLeft: '16px', fontSize: '10.5px', color: '#334155' }}>
                                                 {resume.leadership.split('\n').map((line, idx) => (
-                                                    <li key={idx} style={{ marginBottom: '3px' }}>{line.replace(/^[•-]\s*/, '')}</li>
+                                                    <li key={idx} style={{ marginBottom: '3px' }}>{line.replace(/^[•-]\s\*/, '')}</li>
                                                 ))}
                                             </ul>
                                         </div>
@@ -1069,7 +1065,6 @@ function ResumeBuilder() {
                                         {resume.github && <span> GitHub</span>}
                                     </div>
                                 </div>
-
                                 {/* Objective */}
                                 {resume.summary && (
                                     <div style={{ marginBottom: '18px' }}>
@@ -1077,7 +1072,6 @@ function ResumeBuilder() {
                                         <p style={{ fontSize: '10.5px', lineHeight: '1.5', margin: 0 }}>{resume.summary}</p>
                                     </div>
                                 )}
-
                                 {/* Education Detail List (Academic Highlighted) */}
                                 <div style={{ marginBottom: '18px' }}>
                                     <h3 style={{ fontSize: '11px', fontWeight: '800', color: '#6366f1', borderBottom: '1px solid #e2e8f0', paddingBottom: '3px', margin: '0 0 8px 0', textTransform: 'uppercase' }}>Academic Profile</h3>
@@ -1118,7 +1112,6 @@ function ResumeBuilder() {
                                         </tbody>
                                     </table>
                                 </div>
-
                                 {/* Skills */}
                                 {parsedSkillsList.length > 0 && (
                                     <div style={{ marginBottom: '18px' }}>
@@ -1132,7 +1125,6 @@ function ResumeBuilder() {
                                         </div>
                                     </div>
                                 )}
-
                                 {/* Projects & Case Studies */}
                                 {resume.projects && (
                                     <div style={{ marginBottom: '18px' }}>
@@ -1141,33 +1133,30 @@ function ResumeBuilder() {
                                         {resume.projectlink && <div style={{ fontSize: '9.5px', color: '#6366f1', marginTop: '4px' }}>🔗 Project Reference: {resume.projectlink}</div>}
                                     </div>
                                 )}
-
                                 {/* Certifications */}
                                 {resume.certfications && (
                                     <div style={{ marginBottom: '18px' }}>
                                         <h3 style={{ fontSize: '11px', fontWeight: '800', color: '#6366f1', borderBottom: '1px solid #e2e8f0', paddingBottom: '3px', margin: '0 0 6px 0', textTransform: 'uppercase' }}>Certifications & Extracurricular Courses</h3>
                                         <ul style={{ margin: '0', paddingLeft: '15px', fontSize: '10.5px' }}>
                                             {resume.certfications.split('\n').filter(Boolean).map((line, idx) => (
-                                                <li key={idx}>{line.replace(/^[•-]\s*/, '')}</li>
+                                                <li key={idx}>{line.replace(/^[•-]\s\*/, '')}</li>
                                             ))}
                                         </ul>
                                     </div>
                                 )}
-
                                 {/* Leadership / Extracurriculars */}
                                 {resume.leadership && (
                                     <div>
                                         <h3 style={{ fontSize: '11px', fontWeight: '800', color: '#6366f1', borderBottom: '1px solid #e2e8f0', paddingBottom: '3px', margin: '0 0 6px 0', textTransform: 'uppercase' }}>Extra-Curricular Achievements & Leadership Positions</h3>
                                         <ul style={{ margin: '0', paddingLeft: '15px', fontSize: '10.5px' }}>
                                             {resume.leadership.split('\n').filter(Boolean).map((line, idx) => (
-                                                <li key={idx}>{line.replace(/^[•-]\s*/, '')}</li>
+                                                <li key={idx}>{line.replace(/^[•-]\s\*/, '')}</li>
                                             ))}
                                         </ul>
                                     </div>
                                 )}
                             </div>
                         )}
-
                     </article>
                 </section>
             </div>
